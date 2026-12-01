@@ -112,7 +112,7 @@ const lineupsHtml = (lineups, { logos, photos, playerUrls }) => {
       const face = us ? (file ? `<img class="face" src="../../photos/${escapeHtml(file)}" alt="">` : PHOTO_PLACEHOLDER) : "";
       const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>` : escapeHtml(p.name);
       const pts = p.g + p.a;
-      return `${head}<tr${pts ? ' class="scored"' : ""}><td class="num">${escapeHtml(p.number)}</td><td><span class="player">${face}${name}</span></td><td class="n">${blank(p.g)}</td><td class="n">${blank(p.a)}</td><td class="n pts">${blank(pts)}</td>${showPim ? `<td class="n">${blank(p.pim)}</td>` : ""}</tr>`;
+      return `${head}<tr><td class="num">${escapeHtml(p.number)}</td><td><span class="player">${face}${name}</span></td><td class="n">${blank(p.g)}</td><td class="n">${blank(p.a)}</td><td class="n pts">${blank(pts)}</td>${showPim ? `<td class="n">${blank(p.pim)}</td>` : ""}</tr>`;
     }).join("");
     return `<div class="lineup${us ? " us" : ""}"><h3>${smallLogo(lineup.team, logos)}${escapeHtml(lineup.team)}</h3>
 <table class="lu"><thead><tr><th class="num">#</th><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th>${showPim ? '<th class="n">TM</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -221,7 +221,6 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   .lu td.num, .lu th.num { width: 2.2em; text-align: right; color: var(--dim); padding-right: 4px; }
   .lu .n { width: 2.2em; }
   .lu tr.pos td { font: 600 10px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 6px 6px 2px; border-bottom: 0; }
-  .lu tr.scored td { font-weight: bold; }
   .lu .pts { font-size: 15px; }
   .lu .face { width: 18px; height: 24px; flex: 0 0 18px; }
   .player a, .lu a { color: inherit; text-decoration: none; }

@@ -82,8 +82,8 @@ The exact HTML pasted into each page of the club website is kept in `embeds/` as
   (time, team logo, running score, scorer and assists, HC Lány goals highlighted; overtime
   only when played), GameStats' goals by period under the score, penalties when hand-entered
   (see [Hand-entered game extras](#hand-entered-game-extras)) and "Sestavy a statistiky": both
-  line-ups grouped by position with jersey number, goals, assists and points (players with a
-  point in bold; penalty minutes only if GameStats ever fills them in), side by side from
+  line-ups grouped by position with jersey number, goals, assists and points (penalty
+  minutes only if GameStats ever fills them in), side by side from
   620 px, stacked below. Every player in the line-ups and HC Lány players in the timeline link
   to their public GameStats page in a new tab; "GameStats" in the footer links to the game's
   own page there. A game without line-ups falls back to the "Body HC Lány" points table built
