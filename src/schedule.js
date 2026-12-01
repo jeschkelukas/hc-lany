@@ -94,7 +94,7 @@ const linkIn = (cell) => {
 
 // Every match of the league HC Lány plays in (all teams), used for the teams' recent form.
 export const parseLeagueMatches = (html, team) => {
-  for (const section of html.split('<section class="mb-5"').slice(1)) {
+  for (const section of html.split(/<section\b[^>]*>/).slice(1)) {
     const table = section.split("</table>")[0];
     const matches = rowsOf(table).flatMap((row) => {
       const c = cellsOf(row);
@@ -108,7 +108,7 @@ export const parseLeagueMatches = (html, team) => {
 
 // The schedule page has one section per league, each with a single table of all its matches.
 export const parseSchedule = (html, team) => {
-  const sections = html.split('<section class="mb-5"').slice(1);
+  const sections = html.split(/<section\b[^>]*>/).slice(1);
   for (const section of sections) {
     const leagueMatch = section.match(/<p class="text-secondary mb-3">([^<]*)<\/p>/);
     const table = section.split("</table>")[0];

@@ -46,7 +46,7 @@ export const GOALIE = "Brankář";
 const isGoalie = (name, rosterStats) => rosterStats[name]?.position === GOALIE;
 
 export const parseTeamScoring = (html, team) => {
-  const sections = html.split('<section class="mb-5">').slice(1);
+  const sections = html.split(/<section\b[^>]*>/).slice(1);
   for (const section of sections) {
     const leagueMatch = section.match(/<p class="text-secondary mb-3">([^<]*)<\/p>/);
     const league = leagueMatch ? decode(leagueMatch[1]).split(" · ")[0].trim() : "";
@@ -59,7 +59,7 @@ export const parseTeamScoring = (html, team) => {
       const teamName = cells[2].match(/<span class="text-secondary">([^<]+)<\/span>/);
       if (!link || !teamName || decode(teamName[1]).trim() !== team) return [];
       const num = (i) => Number.parseInt(stripTags(cells[i]), 10) || 0;
-      const photo = cells[1].match(/<img src="([^"]+)"/);
+      const photo = cells[1].match(/<img\b[^>]*\ssrc="([^"]+)"/);
       return [{
         name: decode(link[2]).trim(),
         photoUrl: photo ? new URL(decode(photo[1]), SOURCE).href : null,

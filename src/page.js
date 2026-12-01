@@ -37,7 +37,7 @@ export const teamBadge = (name, logos) => {
 };
 
 export const cellsOf = (row) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
-export const rowsOf = (table) => [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+export const rowsOf = (table) => [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
 
 export const formatTime = (date) =>
   new Intl.DateTimeFormat("cs-CZ", {
