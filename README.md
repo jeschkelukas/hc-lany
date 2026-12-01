@@ -73,22 +73,29 @@ The exact HTML pasted into each page of the club website is kept in `embeds/` as
   box on the club homepage. Links lead to the full article pages.
 - **Schedule** – all rounds including bye weeks (shown with their Monday–Sunday
   week), moved games with the original date struck through, results with a
-  win/tie/loss badge and the next game highlighted. Clicking a result opens the game
+  win/tie/loss badge and the next game highlighted. A game in progress shows its running
+  score with a pulsing LIVE badge (the period in the tooltip) instead of win/tie/loss. Clicking a result opens the game
   detail (score, logos, date and every HC Lány scorer's goals and assists) inside the same
   iframe; a game without a detail page falls back to the club's game recap.
-- **Game detail** (box score) – the scoring summary by period (time, team logo, running
-  score, scorer and assists, HC Lány goals highlighted) from the GameStats admin, goals by
-  period under the score and penalties when known (see
-  [Hand-entered game extras](#hand-entered-game-extras)). HC Lány players (in the points
-  table and in the timeline) link to their public GameStats page in a new tab; "GameStats" in
-  the footer links to the league schedule there. Opened from the homepage overview
+- **Game detail** (box score) – from the public GameStats match page (see
+  [Game pages and live games](#game-pages-and-live-games)): the scoring summary by period
+  (time, team logo, running score, scorer and assists, HC Lány goals highlighted; overtime
+  only when played), GameStats' goals by period under the score, penalties when hand-entered
+  (see [Hand-entered game extras](#hand-entered-game-extras)) and "Sestavy a statistiky": both
+  line-ups grouped by position with jersey number, goals, assists and points (players with a
+  point in bold; penalty minutes only if GameStats ever fills them in), side by side from
+  620 px, stacked below. Every player in the line-ups and HC Lány players in the timeline link
+  to their public GameStats page in a new tab; "GameStats" in the footer links to the game's
+  own page there. A game without line-ups falls back to the "Body HC Lány" points table built
+  from the player pages. A game in progress shows LIVE and the period instead of the result. Opened from the homepage overview
   it uses the overview's dark colours (`?dark`). HC Lány players in the timeline (scorer and
-  assists) have small photos, the points table has photos the size of the scoring table's;
-  names are shown without jersey numbers. The timeline and the points table are always stacked. An
-  11-goal game with 9 HC Lány scorers is about 910 px high, which is why the schedule
-  iframe is 940 px (the schedule stretches its rows to fill it); in the overview iframe (670 px),
-  on phones or for anything taller the detail scrolls inside its own page, unless the embed has
-  the auto-height script (then the iframe takes the whole detail, see Auto-height above).
+  assists) have small photos, so do they in the line-ups (opponents have none); names are
+  shown without jersey numbers in the timeline. The timeline and the line-ups are stacked. With
+  the line-ups a 9-goal game is about 890 px high at 760 px width (line-ups side by side) and
+  about 1,500 px on a phone (stacked); the schedule iframe falls back to 940 px (the schedule
+  stretches its rows to fill it). In the overview iframe (670 px) or for anything taller the
+  detail scrolls inside its own page, unless the embed has the auto-height script (then the
+  iframe takes the whole detail, see Auto-height above).
 
 ## Schedule
 
@@ -102,9 +109,11 @@ the public GameStats schedule and the time of the last deploy (`build.json` on G
 without installing anything, building or deploying. The full build runs when
 
 - a result is new or changed (so a finished game shows up within 15 minutes of being entered),
-- a played game's timeline is due from the admin (see [GameStats login](#gamestats-login)),
-- the last full build is an hour old (stats, standings, club articles and other changes), or
-- the run was started by a push, or by *Run workflow* with *force* or *refresh_admin* ticked.
+- HC Lány is playing right now (LIVE on GameStats) and the last full build is 30 minutes old
+  (the running score alone does not start a build; the final result does, right away),
+- the last full build is an hour old (stats, standings, club articles, game pages and other
+  changes), or
+- the run was started by a push, or by *Run workflow* with *force* or *refresh_games* ticked.
 
 The log's `gate:` line says which one applied, or that the run was skipped.
 
@@ -149,8 +158,11 @@ rows, and every widget fits its recommended iframe height from 340 px wide up:
   jersey number, position, games played (also for players without a point) and each
   player's goals and assists per game ("Přehled zápasů"), combined into the game detail
   pages (`zapas/<date>-<opponent>/`) that the schedule and the homepage overview link to.
-- GameStats admin (login, see [GameStats login](#gamestats-login)) – only the HC Lány
-  roster with player ids and the game timelines.
+- Public GameStats match pages (`/matches/<id>`, linked from the schedule) – each played or
+  running game's timeline, goals by period and both line-ups with per-game stats (see
+  [Game pages and live games](#game-pages-and-live-games)). No login anywhere: until
+  Dec 2026 timelines and the roster came from the GameStats admin, which is no longer used
+  (the secrets `GAMESTATS_EMAIL` / `GAMESTATS_PASSWORD` can be deleted).
 
 ## Network use
 
@@ -160,11 +172,10 @@ build itself keeps its downloads small:
 - Logos and player photos are cached as thumbnails in `data/images/` (GameStats upload names
   are content hashes), so only new or changed images are downloaded.
 - Player pages (about 30) are read only when something may have changed: a player's season
-  line, a new result, a new roster from the admin, or the first build of the day (catches
+  line, a new result, a new player in a game's line-up, or the first build of the day (catches
   late lineup edits). Otherwise everything comes from `data/snapshot.json`.
-- The admin login happens only after a game (once its result is in, then at most hourly on
-  the game day and daily for two weeks while its timeline is incomplete or disagrees with the
-  public per-game points), not on every run.
+- Game pages are read on full builds only for games up to two weeks old (a handful of small
+  pages); older games come from the snapshot.
 - A run without news reads just the GameStats schedule page and stops (see
   [Schedule](#schedule)). The full build, at most hourly unless a result changes, reads the
   three small GameStats pages (stats, overview, schedule) and the club website's article lists.
@@ -178,7 +189,7 @@ Everything lives in the repository under `data/`, committed by the workflow itse
 
 | Path | Content | Kept |
 | --- | --- | --- |
-| `data/snapshot.json` | Current state: HC Lány player stats (`scoring`), league table (`standings`), schedule with results (`schedule`), the roster from the admin (`rosterIds`), each roster player's public season line and photo (`roster`; goalies also the games they were listed in, `games`), every HC Lány scorer's goals and assists per game (`matchScorers`, keyed by start time), the game timelines from the admin (`matchTimelines`, keyed by the game detail slug, with `checkedAt` = last admin read) and the hand-entered goals by period and penalties (`matchExtras`, carried over by every build) | Always the latest |
+| `data/snapshot.json` | Current state: HC Lány player stats (`scoring`), league table (`standings`), schedule with results (`schedule`), the roster with ids (`ROSTER` plus players found in line-ups, `rosterIds`), each roster player's public season line and photo (`roster`; goalies also the games they were listed in, `games`), every HC Lány scorer's goals and assists per game (`matchScorers`, keyed by start time), each game's public match page data (`matchGames`, keyed by the game detail slug: `url`, timeline `events`, `periods`, `lineups`, `checkedAt` = last read) and the hand-entered penalties (`matchExtras`, carried over by every build) | Always the latest |
 | `data/archive/YYYY-MM-DD.json` | The same content as the day's last snapshot (Prague time) | Last 30 days in the folder |
 | `data/images/logos/`, `data/images/photos/` | Team logos and player photos as small thumbnails, named after the GameStats upload | As long as GameStats uses them |
 
@@ -235,45 +246,41 @@ content), so it takes its natural height and wraps on phones.
 - The build also publishes the page itself at https://jeschkelukas.github.io/hc-lany/vybor/
   (useful as a preview, or as an iframe of about 470 px on desktop if ever needed).
 
-## GameStats login
+## Game pages and live games
 
-The game timelines and the team roster (player ids) are only in the GameStats admin, so the
-build logs in with the HC Lány team manager account. Everything else is read from public
-pages.
+Since Dec 2026 GameStats has public match pages (`/i/bnb-cup/matches/<id>`), linked from the
+date and score in its schedule. Both tabs, "Průběh" and "Sestavy a statistiky", are in the
+page's HTML (the tab switch is only client-side), so `src/game.js` reads them with a plain
+request:
 
-- **Credentials** – repository secrets `GAMESTATS_EMAIL` and `GAMESTATS_PASSWORD`
-  (Settings → Secrets and variables → Actions). GitHub masks them in the logs and does not
-  pass them to workflows started from forks. Without them the build skips the admin step and
-  uses the last roster and timelines in the snapshot.
-- **Read only** – the session is used only for GET requests to three admin pages: the team
-  page (`/admin/teams/<team id>`), the team's games list and a game detail
-  (`/admin/matches/<id>`). `adminGet` in `src/admin.js` refuses any other path, and nothing is
-  ever submitted except the login and logout forms.
-- **Logged out every time** – the logout runs in `finally`, so the session ends even when a
-  page fails. Credentials, cookies and page contents are never logged; the log only says
-  whether the login, the pages and the logout worked.
-- **When** – right after a game's result appears (the quick check notices it within 15 minutes
-  and starts the build). If the timeline is not complete yet (fewer goals than the score), it
-  is read again at most once an hour on the game day, then once a day, and given up two weeks
-  after the game; `checkedAt` in the snapshot is the time of the last read. The same applies
-  when the HC Lány goals and assists in a complete timeline differ from the public per-game
-  points (`matchScorers`), e.g. after GameStats corrected an assist: in Nov 2026 two assists of
-  the Old Stars game were moved afterwards, the public points changed but the stored timeline
-  did not. Also once if the
-  roster has never been read. After Old Stars (26 Nov 2026) the timeline was complete in the
-  admin as soon as the result was public.
-- **Forced refresh** – Actions → Update stats → Run workflow with *refresh_admin* ticked logs
-  in even when nothing is missing and re-reads the roster and every played game's timeline
-  (for example after a correction in GameStats).
-- **Ids** – HC Lány team `1a15d2bb2b08bc10a5e78`, league 2. liga 2026/27
-  `1a18c37f49aff03a5cd4e` (`TEAM_ID` in `src/scoring.js`, `LEAGUE_ID` in `src/admin.js`; the
-  league id changes with a new season).
+- **Goals by period** – the period table under the score (home:away, a "PP" column for
+  overtime).
+- **Timeline** – every goal with its time, period, team, running score, scorer and assists.
+  GameStats publishes goals only: no penalty events in any of the league's 34 games so far,
+  and penalty minutes are empty in all line-ups.
+- **Line-ups** – both teams by position with jersey number, player id, goals, assists and
+  penalty minutes. HC Lány players missing from `ROSTER` are added to the roster from here
+  after their first game, so their player page (photo, season line) is read too.
 
-Goals by period: GameStats has no periods, its timeline clock runs through the whole game.
-Without hand-entered periods the build estimates them from the goal times: the 1st period
-ends at 17:00 and the 2nd at 30:00 (`PERIOD_ENDS` in `src/timeline.js`, fitted on the first
-three games, where the club's reports gave the period scores and all three matched). The
-estimate is used only when the timeline has every goal, and it is marked in the tooltip.
+**When** – every full build reads the pages of played or running games up to two weeks old
+(`gameDue` in `src/plan.js`), so corrections such as a moved assist show up within the hour;
+older games are read once and kept in the snapshot (`matchGames`). A page with fewer goals
+than both the score and the stored timeline is treated as a glitch and the stored one is
+kept. *Run workflow* with *refresh_games* ticked re-reads every played game, also older ones.
+
+**Live games** – a game in progress has a pulsing LIVE badge and the current period in the
+GameStats schedule, and its score there is the running score. The widgets then show LIVE
+instead of win/tie/loss (schedule, overview "Právě se hraje", game detail), the league form
+does not count it as a result, and the quick check runs a full build every 30 minutes
+(`LIVE_EVERY` in `src/plan.js`) while HC Lány is playing, so the timeline and line-ups follow
+the game. The final result starts a build right away, as before.
+
+Goals by period come from GameStats. Only for a game whose page has no period table would
+hand-entered periods (`matchExtras`) be used, or else an estimate from the goal times (the 1st
+period ending at 17:00 and the 2nd at 30:00, `PERIOD_ENDS` in `src/timeline.js`, fitted on the
+first three games before GameStats had periods), marked in the tooltip.
+
+Ids: HC Lány team `1a15d2bb2b08bc10a5e78` (`TEAM_ID` in `src/scoring.js`).
 
 ## Manual data
 
@@ -288,12 +295,15 @@ GameStats does not know everything, so a few things live in the code:
   until there is a score (with a text link to the club's article next to the venue when `article` is set); a date
   without a time shows the booked ice time (`ice`) or "čas upřesníme". Add the time and,
   after the game, `score` by hand. They get no game detail and count in no statistics.
-- `ROSTER` in `src/scoring.js` – names and GameStats ids of the roster, used only until the
-  build has read the roster from the admin (then `rosterIds` in the snapshot is used).
+- `ROSTER` in `src/scoring.js` – names and GameStats ids of the roster (GameStats has no
+  public team page). New players are added automatically from the stats (scorers) and from
+  game line-ups, so the list only needs editing to drop someone or to show a player who has
+  not played yet.
 
 ## Hand-entered game extras
 
-GameStats has no goals by period or penalties, so they are typed into the `matchExtras`
+GameStats has no penalties (and, for a game without a public match page, no goals by
+period), so they are typed into the `matchExtras`
 section of `data/snapshot.json` (whenever they are known, also later for older games).
 Every build carries that section over into the new snapshot unchanged, so it is kept in the
 daily archive and git history like the rest of the data. The values are shown on the game
@@ -305,13 +315,15 @@ home:away. It warns in the log when the periods do not add up to the final score
 
 ```json
 "matchExtras": {
-  "2026-11-16-sykorice": { "periods": ["1:1", "0:1", "1:3"], "penalties": "4:2" }
+  "2026-11-16-sykorice": { "penalties": "4:2" }
 }
 ```
 
-Either field may be left out when it is not known. Hand-entered periods win over the
-estimate from the timeline (see [GameStats login](#gamestats-login)); with them, the timeline
-on the game detail is also split into periods by the club's numbers. Pull first (`git pull --rebase`): the
+Either field may be left out when it is not known. GameStats' own goals by period win over
+hand-entered ones (the build warns when they differ; in Dec 2026 the club's report for
+Kralovice had 2:1, 2:1, 0:4 where GameStats has 1:1, 3:1, 0:4, and the hand-entered periods
+were removed); hand-entered periods win only over the estimate from the goal times (see
+[Game pages and live games](#game-pages-and-live-games)). Pull first (`git pull --rebase`): the
 workflow commits the snapshot regularly.
 
 ## Development

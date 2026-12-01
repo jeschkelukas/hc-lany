@@ -3,10 +3,10 @@ import { GAMESTATS, TEAM, cellsOf, decode, escapeHtml, renderShell, rowsOf, stri
 export { TEAM };
 export const SOURCE = `${GAMESTATS}/stats`;
 
-// Club roster as listed on the HC Lány team page in GameStats admin (TEAM_ID). The ids open
-// the public player pages (playerUrl, no login needed), which show the photo,
-// jersey number and games played even for players without a point. Scorers missing from
-// this list are still added automatically from GameStats.
+// Club roster (HC Lány is TEAM_ID on GameStats). The ids open the public player pages
+// (playerUrl), which show the photo, jersey number and games played even for players without a
+// point. Players missing from this list are still added automatically: scorers from the stats,
+// everyone else from the public match line-ups after their first game.
 export const TEAM_ID = "1a15d2bb2b08bc10a5e78";
 export const ROSTER = [
   { name: "Laga Martin", id: "1a18e26955ed4b8f9c044" },

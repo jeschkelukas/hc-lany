@@ -119,6 +119,8 @@ export const renderShell = ({ title, body, legend, sourceUrl, updatedAt }) => `<
   .pill { display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: bold; text-align: center; }
   .pill.bye { padding: 2px 12px; text-transform: uppercase; letter-spacing: .08em; }
   .pill.w { background: var(--win); } .pill.d { background: var(--draw); } .pill.l { background: var(--loss); }
+  .pill.live { background: #e0362c; letter-spacing: .04em; animation: live 1.6s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .55; } }
   .pill.next { background: var(--accent); font-size: 10px; padding: 1px 4px; text-transform: uppercase; letter-spacing: 0; }
   /* A friendly outside the league: one card-like line across the schedule. */
   td.exwhen { white-space: nowrap; line-height: 1.25; border-left: 4px solid var(--accent); padding-left: 8px; }

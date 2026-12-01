@@ -1,10 +1,10 @@
-import { AUTO_HEIGHT, TEAM, cellsOf, escapeHtml, formatTime, placeholderLogo, rowsOf, slug, stripTags } from "./page.js";
+import { AUTO_HEIGHT, GAMESTATS, TEAM, cellsOf, escapeHtml, formatTime, placeholderLogo, rowsOf, slug, stripTags } from "./page.js";
 import { SCHEDULE_SOURCE, formatKickoff } from "./schedule.js";
 import { renderTimeline } from "./timeline.js";
 
-// GameStats has no public match pages, but every player page lists the matches the player
-// scored in ("Přehled zápasů"). Collecting those rows for all HC Lány scorers rebuilds who
-// scored what in each match, which the match detail widget shows.
+// Every player page lists the matches the player scored in ("Přehled zápasů"). Collecting those
+// rows for all HC Lány scorers rebuilds who scored what in each match: the goalies' games and the
+// game detail's points table when the public match page (game.js) has no line-ups.
 
 const CONCURRENCY = 4;
 
@@ -73,6 +73,7 @@ export const scorersByMatch = (playerMatches) => {
 };
 
 const resultOf = (r) => {
+  if (r.live) return { cls: "live", text: `LIVE${r.note ? ` · ${r.note}` : ""}` };
   const ours = r.home === TEAM ? r.score[0] - r.score[1] : r.score[1] - r.score[0];
   if (ours > 0) return { cls: "w", text: "Výhra" };
   if (ours < 0) return { cls: "l", text: "Prohra" };
@@ -92,13 +93,46 @@ const extrasLines = (extras) => {
   return periods + penalties;
 };
 
+// Both line-ups from the public match page, home first like the score, grouped by position as on
+// GameStats: jersey number, player, goals, assists, points (zeros left blank) and penalty minutes
+// only when GameStats has any. Every name links to the player's public GameStats page (new tab);
+// HC Lány players have their photo.
+const lineupsHtml = (lineups, { logos, photos, playerUrls }) => {
+  const showPim = lineups.some((l) => l.players.some((p) => p.pim));
+  const cols = showPim ? 6 : 5;
+  const blank = (n) => (n ? String(n) : "");
+  const team = (lineup) => {
+    const us = lineup.team === TEAM;
+    let position = null;
+    const rows = lineup.players.map((p) => {
+      const head = p.position && p.position !== position ? `<tr class="pos"><td colspan="${cols}">${escapeHtml(p.position)}</td></tr>` : "";
+      position = p.position;
+      const url = (us && playerUrls.get(p.name)) || (p.id ? `${GAMESTATS}/players/${p.id}` : null);
+      const file = us ? photos.get(p.name) : null;
+      const face = us ? (file ? `<img class="face" src="../../photos/${escapeHtml(file)}" alt="">` : PHOTO_PLACEHOLDER) : "";
+      const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>` : escapeHtml(p.name);
+      const pts = p.g + p.a;
+      return `${head}<tr${pts ? ' class="scored"' : ""}><td class="num">${escapeHtml(p.number)}</td><td><span class="player">${face}${name}</span></td><td class="n">${blank(p.g)}</td><td class="n">${blank(p.a)}</td><td class="n pts">${blank(pts)}</td>${showPim ? `<td class="n">${blank(p.pim)}</td>` : ""}</tr>`;
+    }).join("");
+    return `<div class="lineup${us ? " us" : ""}"><h3>${smallLogo(lineup.team, logos)}${escapeHtml(lineup.team)}</h3>
+<table class="lu"><thead><tr><th class="num">#</th><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th>${showPim ? '<th class="n">TM</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+  return `<section><h2>Sestavy a statistiky</h2><div class="lineups">${lineups.map(team).join("")}</div></section>`;
+};
+
+const smallLogo = (name, logos) => {
+  const file = logos.get(name);
+  return file ? `<img class="lu-logo" src="../../logos/${escapeHtml(file)}" alt="">` : `<span class="lu-logo">${placeholderLogo(name)}</span>`;
+};
+
 const PHOTO_PLACEHOLDER = '<svg class="face" viewBox="0 0 24 32" aria-hidden="true"><rect width="24" height="32" rx="3" fill="var(--ph-bg)"/><circle cx="12" cy="12" r="5" fill="var(--ph-fg)"/><path d="M3 32c0-6 4-10 9-10s9 4 9 10z" fill="var(--ph-fg)"/></svg>';
 
-export const renderMatch = ({ round, scorers, extras, timeline, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
+export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], gameUrl = null, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
   const when = formatKickoff(round.kickoff);
   const res = resultOf(round);
   const ourGoals = round.home === TEAM ? round.score[0] : round.score[1];
-  const listedGoals = scorers.reduce((sum, s) => sum + s.g, 0);
+  const ourLineup = lineups.find((l) => l.team === TEAM);
+  const listedGoals = (ourLineup?.players ?? scorers).reduce((sum, s) => sum + s.g, 0);
   const side = (name) => `<div class="side${name === TEAM ? " us" : ""}">${logo(name, logos)}<span>${escapeHtml(name)}</span></div>`;
   const rows = scorers.map((s) => {
     const file = photos.get(s.name);
@@ -153,6 +187,8 @@ export const renderMatch = ({ round, scorers, extras, timeline, logos, photos, p
   .pen { font-size: 11px; color: var(--dim); white-space: nowrap; }
   .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; color: #fff; font: 700 12px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; }
   .pill.w { background: var(--win); } .pill.d { background: var(--draw); } .pill.l { background: var(--loss); }
+  .pill.live { background: #e0362c; letter-spacing: .04em; animation: live 1.6s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .55; } }
   h2 { font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin: 10px 0 4px; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th { font-size: 11px; color: var(--dim); font-weight: normal; text-align: left; padding: 2px 6px; border-bottom: 2px solid var(--hl); }
@@ -175,6 +211,20 @@ export const renderMatch = ({ round, scorers, extras, timeline, logos, photos, p
   .tl-face { display: inline-block; width: 15px; height: 20px; object-fit: cover; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
   .tl-ast { color: var(--dim); font-size: 13px; }
   .tl-none { color: var(--dim); font-size: 12px; }
+  .lineups { display: grid; grid-template-columns: 1fr; gap: 4px 16px; }
+  @media (min-width: 620px) { .lineups { grid-template-columns: 1fr 1fr; } }
+  .lineup h3 { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg); margin: 4px 0 2px; }
+  .lineup.us h3 { color: var(--hl); }
+  .lu-logo, .lu-logo svg { width: 18px; height: 18px; object-fit: contain; display: block; flex: 0 0 18px; }
+  .lu td { font-size: 14px; line-height: 1.3; padding-top: 1px; padding-bottom: 1px; }
+  .lu td.num, .lu th.num { width: 2.2em; text-align: right; color: var(--dim); padding-right: 4px; }
+  .lu .n { width: 2.2em; }
+  .lu tr.pos td { font: 600 10px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 6px 6px 2px; border-bottom: 0; }
+  .lu tr.scored td { font-weight: bold; }
+  .lu .pts { font-size: 15px; }
+  .lu .face { width: 18px; height: 24px; flex: 0 0 18px; }
+  .player a, .lu a { color: inherit; text-decoration: none; }
+  .lu a:hover { color: var(--accent); text-decoration: underline; }
   .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--dim); }
   .foot a { font: 600 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
   .foot a.src { font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 2px; }
@@ -189,14 +239,14 @@ export const renderMatch = ({ round, scorers, extras, timeline, logos, photos, p
 </style></head><body>
 <div class="top"><a class="back" href="${escapeHtml(scheduleUrl)}" onclick="if (history.length > 1) { history.back(); return false; }">← Zpět</a><span class="meta">${escapeHtml(league)}</span></div>
 <section class="hero">
-  <div class="label"><span>${round.round ? `${round.round}. kolo · ` : ""}${escapeHtml(when.day)} · ${escapeHtml(when.time)}</span><span class="pill ${res.cls}">${res.text}</span></div>
+  <div class="label"><span>${round.round ? `${round.round}. kolo · ` : ""}${escapeHtml(when.day)} · ${escapeHtml(when.time)}</span><span class="pill ${res.cls}">${escapeHtml(res.text)}</span></div>
   <div class="match">${side(round.home)}<div class="score"><b>${round.score[0]}:${round.score[1]}</b>${extrasLines(extras)}</div>${side(round.away)}</div>
 </section>
-${timelineHtml}<section>
+${timelineHtml}${lineups.length === 2 ? `${lineupsHtml(lineups, { logos, photos, playerUrls })}${missing}` : `<section>
 <h2>Body ${escapeHtml(TEAM)}</h2>
 ${scorers.length ? `<table class="pts-table"><thead><tr><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="empty">V tomto zápase nemá žádný hráč HC Lány zapsaný bod.</p>'}
-${missing}</section>
-<div class="foot"><span>Zdroj: <a class="src" href="${SCHEDULE_SOURCE}" target="_blank" rel="noopener">GameStats</a> · aktualizováno ${formatTime(updatedAt)}</span></div>
+${missing}</section>`}
+<div class="foot"><span>Zdroj: <a class="src" href="${escapeHtml(gameUrl ?? SCHEDULE_SOURCE)}" target="_blank" rel="noopener">GameStats</a> · aktualizováno ${formatTime(updatedAt)}</span></div>
 ${AUTO_HEIGHT}
 </body></html>`;
 };

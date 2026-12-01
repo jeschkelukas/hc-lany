@@ -71,15 +71,15 @@ const nextMatchCard = (next, logos, now, leagueMatches) => {
 const lastResultRow = (played, detailUrlOf) => {
   const last = played.at(-1);
   if (!last) return "";
-  const res = resultOf(last);
+  const res = last.live ? { cls: "live", letter: "LIVE", title: `Právě se hraje${last.note ? ` · ${last.note}` : ""}` } : resultOf(last);
   const score = `${last.score[0]}:${last.score[1]}`;
   const detail = detailUrlOf(last);
   const scoreHtml = detail
     ? `<a href="${escapeHtml(`${detail}${detail.includes("?") ? "&" : "?"}dark`)}" title="Detail zápasu">${score}</a>`
     : last.reportUrl ? `<a href="${escapeHtml(last.reportUrl)}" target="_top" title="Článek o zápase">${score}</a>` : score;
   return `<section class="card last">
-  <div class="label">Poslední výsledek</div>
-  <div class="lastrow"><span class="teams">${escapeHtml(last.home)} <b class="score">${scoreHtml}</b> ${escapeHtml(last.away)}</span><span class="pill ${res.cls}" title="${res.title}">${res.letter}</span></div>
+  <div class="label">${last.live ? `Právě se hraje${last.note ? ` · ${escapeHtml(last.note)}` : ""}` : "Poslední výsledek"}</div>
+  <div class="lastrow"><span class="teams">${escapeHtml(last.home)} <b class="score">${scoreHtml}</b> ${escapeHtml(last.away)}</span><span class="pill ${res.cls}" title="${escapeHtml(res.title)}">${res.letter}</span></div>
 </section>`;
 };
 
@@ -170,6 +170,8 @@ export const renderOverview = ({ schedule, leagueMatches = [], reports, standing
   .foot a.src { font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 2px; }
   .pill { display: inline-block; min-width: 19px; padding: 2px 4px; border-radius: 4px; color: #fff; font: 700 11px/1.2 var(--display); text-align: center; }
   .pill.w { background: var(--win); } .pill.d { background: var(--draw); } .pill.l { background: var(--loss); }
+  .pill.live { background: #e0362c; letter-spacing: .04em; animation: live 1.6s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .55; } }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; table-layout: auto; }
   td { height: 26px; }
   td { padding: 3px 4px; border-top: 1px solid var(--line); white-space: nowrap; }

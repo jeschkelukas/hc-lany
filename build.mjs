@@ -1,13 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { GOALIE, ROSTER, SOURCE, TEAM, TEAM_ID, buildGoalies, buildTable, parseTeamScoring, playerUrl, renderPage } from "./src/scoring.js";
+import { GOALIE, ROSTER, SOURCE, TEAM, buildGoalies, buildTable, parseTeamScoring, playerUrl, renderPage } from "./src/scoring.js";
 import { STANDINGS_SOURCE, parseStandings, renderStandings } from "./src/standings.js";
 import { SCHEDULE_SOURCE, SEASON_START, buildRounds, parseLeagueMatches, parseSchedule, renderSchedule } from "./src/schedule.js";
 import { matchSlug, playerMatchesFromArchive, renderMatch, scorersByMatch } from "./src/matches.js";
 import { fetchPlayerPages } from "./src/roster.js";
-import { fetchAdminData } from "./src/admin.js";
+import { fetchGames } from "./src/game.js";
 import { goalsOf, periodsFromTimeline } from "./src/timeline.js";
-import { timelineDue } from "./src/plan.js";
+import { gameDue } from "./src/plan.js";
 import { fetchReports } from "./src/reports.js";
 import { extrasFor } from "./src/extras.js";
 import { renderOverview } from "./src/overview.js";
@@ -87,28 +87,34 @@ const saveImage = (dir, geometry) => async ({ name, url }) => {
     return [];
   }
 };
-// GameStats admin (login via repository secrets, read only, logged out right after): the team
-// roster with player ids and the game timelines. It logs in only when a played game's timeline is
-// due (timelineDue in src/plan.js: a new game right away, an incomplete timeline or one that
-// disagrees with the public per-game points hourly on the game day, then daily for two weeks) or the roster has never been read. Timelines are kept in
-// the snapshot for all seasons, with the time of their last admin read (checkedAt).
-const timelines = { ...(archive?.matchTimelines ?? {}) };
-// "Run workflow" with refresh_admin re-reads the roster and every played game's timeline.
-const refreshAdmin = process.env.REFRESH_ADMIN === "true";
-const needTimeline = schedule.matches.filter((m) => m.kickoff && m.score)
-  .filter((m) => refreshAdmin || timelineDue(m, timelines[matchSlug(m)], updatedAt, archive?.matchScorers?.[m.kickoff]));
-const admin = needTimeline.length || !archive?.rosterIds
-  ? await fetchAdminData(needTimeline, TEAM_ID)
-  : { roster: null, timelines: new Map() };
-for (const m of needTimeline) {
-  const fresh = admin.timelines.get(m.kickoff);
+// Public GameStats match pages (src/game.js): timeline, official period scores and both
+// line-ups. Read on every full build for played or running games up to two weeks old, older ones
+// only when missing (gameDue in src/plan.js); "Run workflow" with refresh_games re-reads them all.
+// Kept in the snapshot for all seasons ("matchGames"), with the time of the last read (checkedAt).
+const games = { ...(archive?.matchGames ?? {}) };
+const refreshGames = process.env.REFRESH_GAMES === "true";
+const needGames = schedule.matches.filter((m) => m.kickoff && m.score && m.url)
+  .filter((m) => refreshGames || gameDue(m, games[matchSlug(m)], updatedAt));
+const fetchedGames = await fetchGames(needGames);
+const goalCount = (game) => goalsOf(game.events).length;
+for (const m of needGames) {
+  const fresh = fetchedGames.get(m.kickoff);
   if (!fresh) continue;
-  const known = timelines[matchSlug(m)];
-  const best = !known || goalsOf(fresh.events).length >= goalsOf(known.events).length ? fresh : known;
-  timelines[matchSlug(m)] = { ...best, checkedAt: updatedAt.toISOString() };
+  const known = games[matchSlug(m)];
+  // A page with fewer goals than both the score and the stored timeline is taken as a glitch.
+  const keep = known && goalCount(fresh) < m.score[0] + m.score[1] && goalCount(fresh) < goalCount(known);
+  if (keep) console.warn(`game ${matchSlug(m)}: page has ${goalCount(fresh)} goals, keeping the stored ${goalCount(known)}`);
+  games[matchSlug(m)] = { ...(keep ? known : fresh), checkedAt: updatedAt.toISOString() };
 }
-// Roster: the admin team page when it was just read, else the last one read, else the list in code.
-const roster = admin.roster ?? archive?.rosterIds ?? ROSTER;
+// Roster: the list in code plus every HC Lány player in this season's line-ups (a new player
+// shows up after his first game).
+const roster = [...ROSTER];
+for (const m of schedule.matches.filter((x) => x.kickoff)) {
+  for (const p of games[matchSlug(m)]?.lineups?.find((l) => l.team === TEAM)?.players ?? []) {
+    if (p.id && !roster.some((r) => r.id === p.id)) roster.push({ name: p.name, id: p.id });
+  }
+}
+const rosterChanged = JSON.stringify(roster) !== JSON.stringify(archive?.rosterIds ?? null);
 
 // Public player pages (photo, number, games played, per-game points) are read for the whole roster
 // plus any scorer missing from it, but only when something may have changed: a player's season
@@ -117,7 +123,7 @@ const roster = admin.roster ?? archive?.rosterIds ?? ROSTER;
 const lineOf = (p) => `${p.gp}|${p.g}|${p.a}|${p.pts}`;
 const archivedLine = new Map((sameSeason ? archive?.scoring?.players ?? [] : []).map((p) => [p.name, lineOf(p)]));
 const scoredGames = (s) => s?.matches?.filter((m) => m.score).length ?? -1;
-const refreshPlayers = !sameSeason || !archive?.roster || admin.roster
+const refreshPlayers = !sameSeason || !archive?.roster || rosterChanged
   || scoring.players.some((p) => archivedLine.get(p.name) !== lineOf(p))
   || scoredGames(schedule) !== scoredGames(archive?.schedule)
   || !existsSync(`data/archive/${pragueDate(updatedAt)}.json`)
@@ -172,20 +178,28 @@ const played = buildRounds(schedule.matches, reports).filter((r) => !r.bye && !r
 saveSnapshot({
   league: scoring.league, scoring, standings, schedule, rosterIds: roster, roster: rosterStats,
   matchScorers: Object.fromEntries([...scorers].sort()), matchExtras: extras,
-  matchTimelines: Object.fromEntries(Object.entries(timelines).sort()),
+  matchGames: Object.fromEntries(Object.entries(games).sort()),
 }, updatedAt);
 // Public GameStats player pages, linked from the game details.
 const playerUrls = new Map([...roster.map((r) => [r.name, playerUrl(r.id)]), ...scoring.players.map((p) => [p.name, p.url])]);
 for (const round of played) {
   const slugName = matchSlug(round);
   const hand = extrasFor(round, extras[slugName], slugName);
-  const events = timelines[slugName]?.events ?? null;
-  // Without hand-entered periods, estimate them from the goal times (complete timelines only).
-  const estimated = !hand?.periods?.length && events ? periodsFromTimeline(events, round.score) : null;
+  const game = games[slugName];
+  const events = game?.events ?? null;
+  // Period scores: GameStats' own; else hand-entered; else estimated from the goal times.
+  const official = game?.periods ?? null;
+  if (official && hand?.periods?.length && JSON.stringify(official.slice(0, 3)) !== JSON.stringify(hand.periods)) {
+    console.warn(`matchExtras: ${slugName} periods differ from GameStats (${JSON.stringify(official)}), using GameStats`);
+  }
+  const estimated = !official && !hand?.periods?.length && events ? periodsFromTimeline(events, round.score) : null;
+  let shown = hand;
+  if (official) shown = { periods: official, penalties: hand?.penalties ?? null };
+  else if (estimated) shown = { periods: estimated, penalties: hand?.penalties ?? null, estimated: true };
   write(`zapas/${slugName}`, renderMatch({
-    round, scorers: scorers.get(round.kickoff) ?? [],
-    extras: estimated ? { periods: estimated, penalties: hand?.penalties ?? null, estimated: true } : hand,
-    timeline: events, logos, photos, playerUrls, league: schedule.league, scheduleUrl: "../../rozpis/", updatedAt,
+    round, scorers: scorers.get(round.kickoff) ?? [], extras: shown, timeline: events,
+    lineups: game?.lineups ?? [], gameUrl: game?.url ?? round.url ?? null,
+    logos, photos, playerUrls, league: schedule.league, scheduleUrl: "../../rozpis/", updatedAt,
   }));
 }
 const detailSlugs = new Set(played.map(matchSlug));
@@ -205,4 +219,4 @@ for (const file of existsSync("embeds/photos") ? readdirSync("embeds/photos") : 
 writeFileSync("dist/build.json", `${JSON.stringify({ builtAt: updatedAt.toISOString() })}\n`);
 write(".", `<!doctype html><meta charset="utf-8"><title>HC Lány – statistiky</title>
 <ul><li><a href="bodovani/">Kanadské bodování</a></li><li><a href="tabulka/">Tabulka soutěže</a></li><li><a href="rozpis/">Rozpis utkání</a></li><li><a href="prehled/">Přehled (úvodní stránka)</a></li><li><a href="vybor/">Výbor HC Lány</a></li></ul>`);
-console.log(`bodovani: ${scoring.players.length} scorers, tabulka: ${standings.teams.length} teams, photos: ${photos.size}, image downloads: ${imageDownloads}, player pages fetched: ${pages.size}, game details: ${played.length}, admin: ${admin.roster ? `roster ${admin.roster.length}, ` : ""}timelines fetched: ${admin.timelines.size}, rozpis: ${schedule.matches.length} matches, ${reports.length} club articles (${standings.league})`);
+console.log(`bodovani: ${scoring.players.length} scorers, tabulka: ${standings.teams.length} teams, photos: ${photos.size}, image downloads: ${imageDownloads}, player pages fetched: ${pages.size}, game details: ${played.length}, game pages fetched: ${fetchedGames.size}${roster.length > ROSTER.length ? `, players not in ROSTER: ${roster.slice(ROSTER.length).map((r) => r.name).join(", ")}` : ""}, rozpis: ${schedule.matches.length} matches, ${reports.length} club articles (${standings.league})`);

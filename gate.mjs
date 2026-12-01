@@ -1,8 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { TEAM } from "./src/scoring.js";
 import { SCHEDULE_SOURCE, parseSchedule } from "./src/schedule.js";
-import { matchSlug } from "./src/matches.js";
-import { FULL_EVERY, PAGES_URL, SLACK, timelineDue } from "./src/plan.js";
+import { FULL_EVERY, LIVE_EVERY, PAGES_URL, SLACK } from "./src/plan.js";
 import { loadSnapshot } from "./src/snapshot.js";
 
 // Quick check before the build (see src/plan.js): reads only the public GameStats schedule and
@@ -12,7 +11,7 @@ import { loadSnapshot } from "./src/snapshot.js";
 const now = new Date();
 const decide = async () => {
   if (process.env.GITHUB_EVENT_NAME === "push") return "push";
-  if (process.env.FORCE === "true" || process.env.REFRESH_ADMIN === "true") return "forced";
+  if (process.env.FORCE === "true" || process.env.REFRESH_GAMES === "true") return "forced";
   const archive = loadSnapshot();
   if (!archive?.schedule) return "no snapshot";
 
@@ -24,15 +23,17 @@ const decide = async () => {
 
   const key = (m) => `${m.kickoff}|${m.home}|${m.away}`;
   const known = new Map(archive.schedule.matches.map((m) => [key(m), m]));
-  const changed = fresh.matches.find((m) => m.score && JSON.stringify(m.score) !== JSON.stringify(known.get(key(m))?.score ?? null));
+  // A final result (new, changed, or a game that was live last time) builds right away; the
+  // running score of a live game does not (see LIVE_EVERY below).
+  const changed = fresh.matches.find((m) => m.score && !m.live
+    && (JSON.stringify(m.score) !== JSON.stringify(known.get(key(m))?.score ?? null) || known.get(key(m))?.live));
   if (changed) return `result ${changed.home} – ${changed.away} ${changed.score.join(":")}`;
-  const timelines = archive.matchTimelines ?? {};
-  const due = fresh.matches.find((m) => m.kickoff && m.score && timelineDue(m, timelines[matchSlug(m)], now, archive.matchScorers?.[m.kickoff]));
-  if (due) return `timeline due for ${matchSlug(due)}`;
 
   const stamp = await fetch(`${PAGES_URL}/build.json?t=${now.getTime()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!stamp?.builtAt) return "last build unknown";
   const age = now - new Date(stamp.builtAt);
+  const live = fresh.matches.find((m) => m.live);
+  if (live && age >= LIVE_EVERY - SLACK) return `live ${live.home} – ${live.away}, last full build ${Math.round(age / 60_000)} min ago`;
   if (age >= FULL_EVERY - SLACK) return `last full build ${Math.round(age / 60_000)} min ago`;
   console.log(`gate: nothing new, last full build ${Math.round(age / 60_000)} min ago, skipping`);
   return null;

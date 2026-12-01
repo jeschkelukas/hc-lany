@@ -1,11 +1,12 @@
 import { TEAM, escapeHtml, placeholderLogo } from "./page.js";
+import { PERIOD_NAMES } from "./game.js";
 
-// Game timelines from the GameStats admin (see admin.js), stored in the snapshot as
-// "matchTimelines" (slug -> { id, events }). GameStats has no periods: the clock in the timeline
-// runs through the whole game (about 45 minutes of play in an hour on the ice). The period ends
-// below were fitted on the first three games, where the club's reports gave the period scores
-// (1st period ends between 15:41 and 18:44, 2nd between 28:52 and 30:21). Hand-entered periods
-// (matchExtras) always win over this estimate.
+// Game timelines from the public GameStats match pages (see game.js), stored in the snapshot as
+// "matchGames" (slug -> { events, periods, lineups, … }). GameStats puts every goal in its period;
+// for timelines without that (none so far) the clock is used: it runs through the whole game
+// (about 45 minutes of play in an hour on the ice), and the period ends below were fitted on the
+// first three games, where the club's reports gave the period scores (1st period ends between
+// 15:41 and 18:44, 2nd between 28:52 and 30:21).
 const PERIOD_ENDS = ["17:00", "30:00"];
 
 const seconds = (time) => {
@@ -31,11 +32,12 @@ const tally = (goals, count = 3) =>
     return [inPeriod.filter((g) => g.side === "home").length, inPeriod.filter((g) => g.side === "away").length];
   });
 
-// Puts every goal into a period. With hand-entered periods (home:away pairs) the goals are taken in
-// order, as many per period as the club reported, provided both teams' counts match; otherwise
-// (or without them) by the clock.
+// Puts every goal into a period: the period GameStats gives it; without that, the hand-entered
+// periods (home:away pairs, goals taken in order, as many per period as the club reported,
+// provided both teams' counts match); otherwise by the clock.
 export const withPeriods = (events, handPeriods) => {
   const goals = goalsOf(events);
+  if (goals.every((g) => Number.isInteger(g.period))) return goals;
   if (handPeriods?.length === 3) {
     let next = 0;
     const ordered = goals.map((g) => ({ ...g }));
@@ -54,8 +56,6 @@ export const periodsFromTimeline = (events, score) => {
   if (goals.length !== score[0] + score[1]) return null;
   return tally(goals.map((g) => ({ ...g, period: periodByClock(g) })));
 };
-
-const PERIOD_NAMES = ["1. třetina", "2. třetina", "3. třetina"];
 
 const smallLogo = (name, logos) => {
   const file = logos.get(name);
@@ -84,7 +84,9 @@ export const renderTimeline = ({ round, events, handPeriods, logos, playerUrls =
   const goals = withPeriods(events, handPeriods);
   if (!goals.length) return "";
   const teamOf = (side) => (side === "home" ? round.home : round.away);
-  const rows = PERIOD_NAMES.map((name, p) => {
+  // The three periods always, overtime (and shoot-out) only when a goal was scored in it.
+  const shown = PERIOD_NAMES.slice(0, Math.max(3, ...goals.map((g) => g.period + 1)));
+  const rows = shown.map((name, p) => {
     const inPeriod = goals.filter((g) => g.period === p);
     const body = inPeriod.length
       ? inPeriod.map((g) => {

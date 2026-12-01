@@ -1,6 +1,7 @@
 import { TEAM } from "./page.js";
 
-// Hand-entered match details GameStats does not have (period scores, penalties). They live only
+// Hand-entered match details GameStats does not have: penalties (GameStats publishes no penalty
+// events), and period scores for a game whose public match page has none. They live only
 // in the snapshot (data/snapshot.json -> "matchExtras"), keyed by the match detail slug
 // ("2026-11-16-sykorice"), and every build carries them over into the new snapshot. Values use
 // the club's own notation: HC Lány first, whether at home or away.

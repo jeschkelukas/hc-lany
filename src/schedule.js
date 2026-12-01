@@ -92,6 +92,9 @@ const linkIn = (cell) => {
   return url.protocol === "https:" ? url.href : null;
 };
 
+// A game in progress carries a LIVE badge and the current period ("1. třetina") in the last column.
+const isLive = (cell) => /badge-live/.test(cell ?? "");
+
 // Every match of the league HC Lány plays in (all teams), used for the teams' recent form.
 export const parseLeagueMatches = (html, team) => {
   for (const section of html.split(/<section\b[^>]*>/).slice(1)) {
@@ -99,7 +102,9 @@ export const parseLeagueMatches = (html, team) => {
     const matches = rowsOf(table).flatMap((row) => {
       const c = cellsOf(row);
       if (c.length < 4) return [];
-      return [{ kickoff: toKey(stripTags(c[0])), home: stripTags(c[1]), away: stripTags(c[3]), score: parseScore(stripTags(c[2])) }];
+      // A game in progress (LIVE badge) has a running score, not a result yet.
+      const live = isLive(c[4]);
+      return [{ kickoff: toKey(stripTags(c[0])), home: stripTags(c[1]), away: stripTags(c[3]), score: live ? null : parseScore(stripTags(c[2])) }];
     });
     if (matches.some((m) => m.home === team || m.away === team)) return matches;
   }
@@ -123,7 +128,8 @@ export const parseSchedule = (html, team) => {
         home,
         away,
         score: parseScore(stripTags(c[2])),
-        note: c[4] ? stripTags(c[4]) : "",
+        live: isLive(c[4]),
+        note: c[4] ? stripTags(c[4]).replace(/^LIVE\s*/, "") : "",
         url: linkIn(c[2]) ?? linkIn(c[4]),
       }];
     });
@@ -143,7 +149,7 @@ export const buildRounds = (matches, reports = []) => {
     if (f.bye) return { ...f, week: byeWeek(index) };
     const m = live.get(pairKey(f));
     live.delete(pairKey(f));
-    return { ...f, kickoff: m?.kickoff ?? f.planned, score: m?.score ?? null, note: m?.note ?? "", url: m?.url ?? null };
+    return { ...f, kickoff: m?.kickoff ?? f.planned, score: m?.score ?? null, live: m?.live ?? false, note: m?.note ?? "", url: m?.url ?? null };
   });
   const extra = [...live.values()]
     .sort((a, b) => (a.kickoff ?? "").localeCompare(b.kickoff ?? ""))
@@ -167,6 +173,7 @@ export const buildRounds = (matches, reports = []) => {
 
 const outcome = (match) => {
   if (!match.score) return "";
+  if (match.live) return `<span class="pill live" title="Právě se hraje${match.note ? ` · ${escapeHtml(match.note)}` : ""}">LIVE</span>`;
   const [h, a] = match.score;
   const ours = match.home === TEAM ? h - a : a - h;
   if (ours > 0) return '<span class="pill w" title="Výhra">V</span>';
