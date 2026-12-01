@@ -189,7 +189,8 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   .pill.w { background: var(--win); } .pill.d { background: var(--draw); } .pill.l { background: var(--loss); }
   .pill.live { background: #e0362c; letter-spacing: .04em; animation: live 1.6s ease-in-out infinite; }
   @keyframes live { 50% { opacity: .55; } }
-  h2 { font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin: 10px 0 4px; }
+  h2 { font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin: 28px 0 10px; }
+  .hero + h2, .hero + section h2 { margin-top: 18px; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th { font-size: 11px; color: var(--dim); font-weight: normal; text-align: left; padding: 2px 6px; border-bottom: 2px solid var(--hl); }
   td { padding: 1px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -199,7 +200,7 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   .face { width: 21px; height: 28px; object-fit: cover; border-radius: 3px; display: block; flex: 0 0 21px; }
   .pts-table td { font-size: 15px; line-height: 1.3; padding-top: 2px; padding-bottom: 2px; }
   .empty, .note { color: var(--dim); margin: 6px 0; font-size: 12px; }
-  h3 { font: 600 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 5px 0 1px; }
+  h3 { font: 600 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 12px 0 3px; }
   .tl { list-style: none; margin: 0; padding: 0; }
   .tl li { display: flex; align-items: center; gap: 8px; padding: 2px 6px; min-height: 28px; font-size: 15px; line-height: 1.3; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
   .tl li.us { border-left-color: var(--hl); }
@@ -211,9 +212,9 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   .tl-face { display: inline-block; width: 15px; height: 20px; object-fit: cover; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
   .tl-ast { color: var(--dim); font-size: 13px; }
   .tl-none { color: var(--dim); font-size: 12px; }
-  .lineups { display: grid; grid-template-columns: 1fr; gap: 4px 16px; }
+  .lineups { display: grid; grid-template-columns: 1fr; gap: 18px 20px; }
   @media (min-width: 620px) { .lineups { grid-template-columns: 1fr 1fr; } }
-  .lineup h3 { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg); margin: 4px 0 2px; }
+  .lineup h3 { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg); margin: 0 0 4px; }
   .lineup.us h3 { color: var(--hl); }
   .lu-logo, .lu-logo svg { width: 18px; height: 18px; object-fit: contain; display: block; flex: 0 0 18px; }
   .lu td { font-size: 14px; line-height: 1.3; padding-top: 1px; padding-bottom: 1px; }
