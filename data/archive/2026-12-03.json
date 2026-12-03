@@ -7,7 +7,7 @@
         "name": "Jeschke Lukáš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
-        "leagueRank": "6",
+        "leagueRank": "8",
         "gp": 3,
         "g": 2,
         "a": 6,
@@ -17,7 +17,7 @@
         "name": "Hauf Ivan",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
-        "leagueRank": "9",
+        "leagueRank": "10",
         "gp": 3,
         "g": 3,
         "a": 4,
@@ -27,7 +27,7 @@
         "name": "Ungrman Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
-        "leagueRank": "13",
+        "leagueRank": "15",
         "gp": 3,
         "g": 4,
         "a": 1,
@@ -47,7 +47,7 @@
         "name": "Pokorný Radek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
-        "leagueRank": "23",
+        "leagueRank": "24",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -57,7 +57,7 @@
         "name": "Štechmiler Jaroslav",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
-        "leagueRank": "31",
+        "leagueRank": "33",
         "gp": 4,
         "g": 3,
         "a": 0,
@@ -67,7 +67,7 @@
         "name": "Švácha Jiří",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
-        "leagueRank": "33",
+        "leagueRank": "35",
         "gp": 2,
         "g": 2,
         "a": 1,
@@ -77,7 +77,7 @@
         "name": "Hoffmann Marek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
-        "leagueRank": "38",
+        "leagueRank": "39",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -87,7 +87,7 @@
         "name": "Náprstek Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3cbd21c9a6750517",
-        "leagueRank": "54",
+        "leagueRank": "59",
         "gp": 3,
         "g": 1,
         "a": 1,
@@ -97,7 +97,7 @@
         "name": "Lomberský Aleš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
-        "leagueRank": "60",
+        "leagueRank": "66",
         "gp": 4,
         "g": 0,
         "a": 2,
@@ -107,7 +107,7 @@
         "name": "Taraba Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "92",
+        "leagueRank": "97",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -122,13 +122,13 @@
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/97713e9bc08ec8e44adf4c59.jpg",
         "rank": "1",
         "name": "Nové Strašecí",
-        "gp": 4,
+        "gp": 5,
         "w": 3,
         "otw": 0,
         "d": 1,
         "otl": 0,
-        "l": 0,
-        "score": "23:16",
+        "l": 1,
+        "score": "26:27",
         "pts": 7
       },
       {
@@ -158,8 +158,21 @@
         "pts": 5
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
         "rank": "4",
+        "name": "Old Stars",
+        "gp": 4,
+        "w": 2,
+        "otw": 0,
+        "d": 0,
+        "otl": 0,
+        "l": 2,
+        "score": "32:21",
+        "pts": 4
+      },
+      {
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
+        "rank": "5",
         "name": "HC Lány",
         "gp": 4,
         "w": 2,
@@ -172,7 +185,7 @@
       },
       {
         "logoUrl": null,
-        "rank": "5",
+        "rank": "6",
         "name": "Sýkořice",
         "gp": 4,
         "w": 2,
@@ -182,19 +195,6 @@
         "l": 2,
         "score": "15:13",
         "pts": 4
-      },
-      {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
-        "rank": "6",
-        "name": "Old Stars",
-        "gp": 3,
-        "w": 1,
-        "otw": 0,
-        "d": 0,
-        "otl": 0,
-        "l": 2,
-        "score": "21:18",
-        "pts": 2
       },
       {
         "logoUrl": null,
@@ -2117,7 +2117,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-03T20:01:18.926Z"
+      "checkedAt": "2026-12-03T21:01:25.718Z"
     },
     "2026-11-26-old-stars": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec8863652935",
@@ -2462,7 +2462,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-03T20:01:18.926Z"
+      "checkedAt": "2026-12-03T21:01:25.718Z"
     }
   }
 }
