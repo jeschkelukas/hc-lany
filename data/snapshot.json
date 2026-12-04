@@ -293,11 +293,11 @@
         "home": "Rynholec",
         "away": "HC Lány",
         "score": [
-          1,
-          8
+          3,
+          12
         ],
         "live": true,
-        "note": "2. třetina",
+        "note": "3. třetina",
         "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f"
       },
       {
@@ -2466,7 +2466,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-04T21:31:02.542Z"
+      "checkedAt": "2026-12-04T22:01:51.407Z"
     },
     "2026-12-04-rynholec": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f",
@@ -2476,12 +2476,12 @@
           5
         ],
         [
-          0,
-          3
+          2,
+          6
         ],
         [
           0,
-          0
+          1
         ]
       ],
       "events": [
@@ -2617,6 +2617,94 @@
           "assists": [
             "Jeschke Lukáš"
           ]
+        },
+        {
+          "time": "23:46",
+          "team": "LAN",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            1,
+            9
+          ],
+          "scorer": "Brejník Petr",
+          "assists": [
+            "Jeschke Lukáš"
+          ]
+        },
+        {
+          "time": "23:58",
+          "team": "LAN",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            1,
+            10
+          ],
+          "scorer": "Köhler Michael",
+          "assists": []
+        },
+        {
+          "time": "26:29",
+          "team": "RYN",
+          "side": "home",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            2,
+            10
+          ],
+          "scorer": "Vojtěch Lukáš",
+          "assists": [
+            "Čáp Lukáš"
+          ]
+        },
+        {
+          "time": "27:38",
+          "team": "LAN",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            2,
+            11
+          ],
+          "scorer": "Švácha Jiří",
+          "assists": [
+            "Hauf Ivan"
+          ]
+        },
+        {
+          "time": "28:10",
+          "team": "RYN",
+          "side": "home",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            3,
+            11
+          ],
+          "scorer": "Šíma Kuba",
+          "assists": [
+            "Čáp Lukáš"
+          ]
+        },
+        {
+          "time": "38:18",
+          "team": "LAN",
+          "side": "away",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            3,
+            12
+          ],
+          "scorer": "Hauf Ivan",
+          "assists": [
+            "Köhler Michael"
+          ]
         }
       ],
       "lineups": [
@@ -2646,7 +2734,7 @@
               "name": "Vojtěch Lukáš",
               "id": "1a1a23087fce16afd7f1c",
               "position": "Obránce",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -2665,7 +2753,7 @@
               "id": "1a1a22d718b8d388aaa6b",
               "position": "Útočník",
               "g": 0,
-              "a": 0,
+              "a": 2,
               "pim": 0
             },
             {
@@ -2691,7 +2779,7 @@
               "name": "Šíma Kuba",
               "id": "1a1a22f19a232ec069b0f",
               "position": "Útočník",
-              "g": 1,
+              "g": 2,
               "a": 0,
               "pim": 0
             },
@@ -2741,8 +2829,8 @@
               "name": "Hauf Ivan",
               "id": "1a18e2da1cda414b97eac",
               "position": "Obránce",
-              "g": 1,
-              "a": 2,
+              "g": 2,
+              "a": 3,
               "pim": 0
             },
             {
@@ -2786,7 +2874,7 @@
               "name": "Švácha Jiří",
               "id": "1a18e4530856333f3b87b",
               "position": "Útočník",
-              "g": 1,
+              "g": 2,
               "a": 0,
               "pim": 0
             },
@@ -2805,7 +2893,7 @@
               "id": "1a18e329c0a2202977231",
               "position": "Útočník",
               "g": 0,
-              "a": 4,
+              "a": 5,
               "pim": 0
             },
             {
@@ -2813,7 +2901,7 @@
               "name": "Brejník Petr",
               "id": "1a18e28c22278ef5bbc58",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -2822,14 +2910,14 @@
               "name": "Köhler Michael",
               "id": "1a18e38acc0caa306e056",
               "position": "Útočník",
-              "g": 5,
-              "a": 0,
+              "g": 6,
+              "a": 1,
               "pim": 0
             }
           ]
         }
       ],
-      "checkedAt": "2026-12-04T21:31:02.542Z"
+      "checkedAt": "2026-12-04T22:01:51.407Z"
     }
   }
 }
