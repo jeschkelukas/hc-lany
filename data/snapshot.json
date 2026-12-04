@@ -7,7 +7,7 @@
         "name": "Jeschke Lukáš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
-        "leagueRank": "10",
+        "leagueRank": "11",
         "gp": 3,
         "g": 2,
         "a": 6,
@@ -17,7 +17,7 @@
         "name": "Hauf Ivan",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
-        "leagueRank": "11",
+        "leagueRank": "12",
         "gp": 3,
         "g": 3,
         "a": 4,
@@ -27,7 +27,7 @@
         "name": "Ungrman Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
-        "leagueRank": "16",
+        "leagueRank": "17",
         "gp": 3,
         "g": 4,
         "a": 1,
@@ -37,7 +37,7 @@
         "name": "Hořejší Milan",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e308224bf7a2f7da3",
-        "leagueRank": "22",
+        "leagueRank": "23",
         "gp": 3,
         "g": 3,
         "a": 1,
@@ -47,7 +47,7 @@
         "name": "Pokorný Radek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
-        "leagueRank": "26",
+        "leagueRank": "27",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -107,7 +107,7 @@
         "name": "Taraba Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "99",
+        "leagueRank": "101",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -132,8 +132,21 @@
         "pts": 7
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/97713e9bc08ec8e44adf4c59.jpg",
+        "logoUrl": null,
         "rank": "2",
+        "name": "Kralovice 1944",
+        "gp": 5,
+        "w": 3,
+        "otw": 0,
+        "d": 1,
+        "otl": 0,
+        "l": 1,
+        "score": "27:16",
+        "pts": 7
+      },
+      {
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/97713e9bc08ec8e44adf4c59.jpg",
+        "rank": "3",
         "name": "Nové Strašecí",
         "gp": 5,
         "w": 3,
@@ -143,19 +156,6 @@
         "l": 1,
         "score": "26:27",
         "pts": 7
-      },
-      {
-        "logoUrl": null,
-        "rank": "3",
-        "name": "Kralovice 1944",
-        "gp": 4,
-        "w": 2,
-        "otw": 0,
-        "d": 1,
-        "otl": 0,
-        "l": 1,
-        "score": "19:15",
-        "pts": 5
       },
       {
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
@@ -226,13 +226,13 @@
         "logoUrl": null,
         "rank": "9",
         "name": "Lokomotiva",
-        "gp": 3,
+        "gp": 4,
         "w": 0,
         "otw": 0,
         "d": 1,
         "otl": 0,
-        "l": 2,
-        "score": "10:20",
+        "l": 3,
+        "score": "11:28",
         "pts": 1
       }
     ]
@@ -292,10 +292,13 @@
         "kickoff": "2026-12-04 21:50",
         "home": "Rynholec",
         "away": "HC Lány",
-        "score": null,
-        "live": false,
-        "note": "",
-        "url": null
+        "score": [
+          0,
+          0
+        ],
+        "live": true,
+        "note": "1. třetina",
+        "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f"
       },
       {
         "kickoff": "2026-12-18 20:15",
@@ -549,7 +552,8 @@
         "2026-11-13 20:15",
         "2026-11-16 21:45",
         "2026-11-20 21:50",
-        "2026-11-26 22:05"
+        "2026-11-26 22:05",
+        "2026-12-04 21:50"
       ]
     },
     "Černý Josef": {
@@ -2462,7 +2466,236 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-04T20:01:32.019Z"
+      "checkedAt": "2026-12-04T21:01:13.966Z"
+    },
+    "2026-12-04-rynholec": {
+      "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f",
+      "periods": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "events": [],
+      "lineups": [
+        {
+          "team": "Rynholec",
+          "players": [
+            {
+              "number": "1",
+              "name": "Šroubek Jan",
+              "id": "1a1a21d34e6d00dc03b62",
+              "position": "Brankář",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "8",
+              "name": "Slánička Jan",
+              "id": "1a1a22144f8fd29819419",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "24",
+              "name": "Vojtěch Lukáš",
+              "id": "1a1a23087fce16afd7f1c",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "80",
+              "name": "Štěpánek Martin",
+              "id": "1a1a22ebcac39edbca2cb",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "10",
+              "name": "Čáp Lukáš",
+              "id": "1a1a22d718b8d388aaa6b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "13",
+              "name": "Ševčík Jakub",
+              "id": "1a1a2247ab4e989a814a7",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "17",
+              "name": "Fišer Jaroslav",
+              "id": "1a1a220cba90919a64682",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "18",
+              "name": "Šíma Kuba",
+              "id": "1a1a22f19a232ec069b0f",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "30",
+              "name": "Jungmann Luboš",
+              "id": "1a1a21fd4f08ca414159e",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "34",
+              "name": "Prokop Michal",
+              "id": "1a1a22e4c4c0b20df4437",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "88",
+              "name": "Jelínek David",
+              "id": "1a1a21eb3f724c1a6f7c3",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            }
+          ]
+        },
+        {
+          "team": "HC Lány",
+          "players": [
+            {
+              "number": "2",
+              "name": "Cepák Tomáš",
+              "id": "1a18e23bc27c545dc010a",
+              "position": "Brankář",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "4",
+              "name": "Hauf Ivan",
+              "id": "1a18e2da1cda414b97eac",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "8",
+              "name": "Lomberský Aleš",
+              "id": "1a18af6b0fa380219ae8e",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "23",
+              "name": "Kestner Jan",
+              "id": "1a18e380430706c511dd4",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "6",
+              "name": "Ungrman Petr",
+              "id": "1a18e463366064b8b9938",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "9",
+              "name": "Hořejší Milan",
+              "id": "1a18e308224bf7a2f7da3",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "16",
+              "name": "Švácha Jiří",
+              "id": "1a18e4530856333f3b87b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "17",
+              "name": "Černý Josef",
+              "id": "1a18e296839c16e07188b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "18",
+              "name": "Jeschke Lukáš",
+              "id": "1a18e329c0a2202977231",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "20",
+              "name": "Brejník Petr",
+              "id": "1a18e28c22278ef5bbc58",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "25",
+              "name": "Köhler Michael",
+              "id": "1a18e38acc0caa306e056",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-04T21:01:13.966Z"
     }
   }
 }
