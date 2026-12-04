@@ -93,11 +93,44 @@ const extrasLines = (extras) => {
   return periods + penalties;
 };
 
+const GOALIE = "Brankář";
+const decimal = (x) => x.toFixed(2).replace(".", ",");
+
+// Goals against for every goalie in this game's line-ups: the opponent's score (no team has listed
+// two goalies so far; if one does, both get the team's goals against, as in the scoring widget).
+// HC Lány goalies also get their per-game average over this season's games up to this one, counted
+// the same way as the goalie table in the scoring widget (buildGoalies), so after the latest game
+// it matches that table. Opponents' other games are not read, so they get no average.
+const goalieStats = (round, lineups, season) => {
+  const gaOf = (r, team) => (team === r.home ? r.score[1] : r.score[0]);
+  const stats = new Map();
+  for (const lineup of lineups) {
+    for (const p of lineup.players.filter((x) => x.position === GOALIE)) {
+      const stat = { ga: gaOf(round, lineup.team) };
+      if (lineup.team === TEAM) {
+        const games = season.filter((g) => g.round.kickoff <= round.kickoff && g.lineups
+          .some((l) => l.team === TEAM && l.players.some((x) => x.position === GOALIE && x.name === p.name)));
+        if (games.length > 1) stat.avg = games.reduce((sum, g) => sum + gaOf(g.round, TEAM), 0) / games.length;
+        stat.gp = games.length;
+      }
+      stats.set(`${lineup.team}|${p.name}`, stat);
+    }
+  }
+  return stats;
+};
+
+const goalieNote = (stat) => {
+  if (!stat) return "";
+  const avg = stat.avg === undefined ? "" : ` · Ø ${decimal(stat.avg)} v sezóně`;
+  const title = `Obdržené góly v tomto zápase${stat.avg === undefined ? "" : `; průměr na zápas za ${stat.gp} zápasů sezóny do tohoto včetně`}`;
+  return `<small class="gk" title="${escapeHtml(title)}">${stat.ga} OG${avg}</small>`;
+};
+
 // Both line-ups from the public match page, home first like the score, grouped by position as on
 // GameStats: jersey number, player, goals, assists, points (zeros left blank) and penalty minutes
-// only when GameStats has any. Every name links to the player's public GameStats page (new tab);
-// HC Lány players have their photo.
-const lineupsHtml = (lineups, { logos, photos, playerUrls }) => {
+// only when GameStats has any. Goalies show their goals against (goalieStats). HC Lány players
+// have their photo and link to their public GameStats page (new tab); opponents are plain text.
+const lineupsHtml = (lineups, { logos, photos, playerUrls, goalies }) => {
   const showPim = lineups.some((l) => l.players.some((p) => p.pim));
   const cols = showPim ? 6 : 5;
   const blank = (n) => (n ? String(n) : "");
@@ -107,12 +140,14 @@ const lineupsHtml = (lineups, { logos, photos, playerUrls }) => {
     const rows = lineup.players.map((p) => {
       const head = p.position && p.position !== position ? `<tr class="pos"><td colspan="${cols}">${escapeHtml(p.position)}</td></tr>` : "";
       position = p.position;
-      const url = (us && playerUrls.get(p.name)) || (p.id ? `${GAMESTATS}/players/${p.id}` : null);
+      const url = us ? playerUrls.get(p.name) ?? (p.id ? `${GAMESTATS}/players/${p.id}` : null) : null;
       const file = us ? photos.get(p.name) : null;
       const face = us ? (file ? `<img class="face" src="../../photos/${escapeHtml(file)}" alt="">` : PHOTO_PLACEHOLDER) : "";
       const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>` : escapeHtml(p.name);
       const pts = p.g + p.a;
-      return `${head}<tr><td class="num">${escapeHtml(p.number)}</td><td><span class="player">${face}${name}</span></td><td class="n">${blank(p.g)}</td><td class="n">${blank(p.a)}</td><td class="n pts">${blank(pts)}</td>${showPim ? `<td class="n">${blank(p.pim)}</td>` : ""}</tr>`;
+      const note = p.position === GOALIE ? goalieNote(goalies.get(`${lineup.team}|${p.name}`)) : "";
+      const who = note ? `<span class="who">${name}${note}</span>` : name;
+      return `${head}<tr><td class="num">${escapeHtml(p.number)}</td><td><span class="player">${face}${who}</span></td><td class="n">${blank(p.g)}</td><td class="n">${blank(p.a)}</td><td class="n pts">${blank(pts)}</td>${showPim ? `<td class="n">${blank(p.pim)}</td>` : ""}</tr>`;
     }).join("");
     return `<div class="lineup${us ? " us" : ""}"><h3>${smallLogo(lineup.team, logos)}${escapeHtml(lineup.team)}</h3>
 <table class="lu"><thead><tr><th class="num">#</th><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th>${showPim ? '<th class="n">TM</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -127,7 +162,7 @@ const smallLogo = (name, logos) => {
 
 const PHOTO_PLACEHOLDER = '<svg class="face" viewBox="0 0 24 32" aria-hidden="true"><rect width="24" height="32" rx="3" fill="var(--ph-bg)"/><circle cx="12" cy="12" r="5" fill="var(--ph-fg)"/><path d="M3 32c0-6 4-10 9-10s9 4 9 10z" fill="var(--ph-fg)"/></svg>';
 
-export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], gameUrl = null, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
+export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], season = [], gameUrl = null, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
   const when = formatKickoff(round.kickoff);
   const res = resultOf(round);
   const ourGoals = round.home === TEAM ? round.score[0] : round.score[1];
@@ -141,7 +176,12 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
     const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(s.name)}</a>` : escapeHtml(s.name);
     return `<tr><td><span class="player">${face}${name}</span></td><td class="n">${s.g}</td><td class="n">${s.a}</td><td class="n pts">${s.pts}</td></tr>`;
   }).join("");
-  const timelineHtml = timeline ? renderTimeline({ round, events: timeline, handPeriods: extras?.estimated ? null : extras?.periods, logos, playerUrls, photos }) : "";
+  // HC Lány players missing from playerUrls (e.g. a first game) still link via their line-up id.
+  const ourUrls = new Map([
+    ...(ourLineup?.players ?? []).filter((p) => p.id).map((p) => [p.name, `${GAMESTATS}/players/${p.id}`]),
+    ...playerUrls,
+  ]);
+  const timelineHtml = timeline ? renderTimeline({ round, events: timeline, handPeriods: extras?.estimated ? null : extras?.periods, logos, playerUrls: ourUrls, photos }) : "";
   const missing = listedGoals < ourGoals
     ? `<p class="note">GameStats zatím nemá u ${ourGoals - listedGoals === 1 ? "1 gólu" : `${ourGoals - listedGoals} gólů`} HC Lány zapsaného střelce.</p>`
     : "";
@@ -225,6 +265,8 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   .lu .face { width: 18px; height: 24px; flex: 0 0 18px; }
   .player a, .lu a { color: inherit; text-decoration: none; }
   .lu a:hover { color: var(--accent); text-decoration: underline; }
+  .who { display: flex; flex-direction: column; line-height: 1.2; }
+  .gk { color: var(--dim); font-size: 11px; }
   .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--dim); }
   .foot a { font: 600 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
   .foot a.src { font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 2px; }
@@ -242,7 +284,7 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], ga
   <div class="label"><span>${round.round ? `${round.round}. kolo · ` : ""}${escapeHtml(when.day)} · ${escapeHtml(when.time)}</span><span class="pill ${res.cls}">${escapeHtml(res.text)}</span></div>
   <div class="match">${side(round.home)}<div class="score"><b>${round.score[0]}:${round.score[1]}</b>${extrasLines(extras)}</div>${side(round.away)}</div>
 </section>
-${timelineHtml}${lineups.length === 2 ? `${lineupsHtml(lineups, { logos, photos, playerUrls })}${missing}` : `<section>
+${timelineHtml}${lineups.length === 2 ? `${lineupsHtml(lineups, { logos, photos, playerUrls: ourUrls, goalies: goalieStats(round, lineups, season) })}${missing}` : `<section>
 <h2>Body ${escapeHtml(TEAM)}</h2>
 ${scorers.length ? `<table class="pts-table"><thead><tr><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="empty">V tomto zápase nemá žádný hráč HC Lány zapsaný bod.</p>'}
 ${missing}</section>`}

@@ -182,6 +182,8 @@ saveSnapshot({
 }, updatedAt);
 // Public GameStats player pages, linked from the game details.
 const playerUrls = new Map([...roster.map((r) => [r.name, playerUrl(r.id)]), ...scoring.players.map((p) => [p.name, p.url])]);
+// This season's games with their line-ups, for the goalies' running averages in the detail.
+const season = played.map((r) => ({ round: r, lineups: games[matchSlug(r)]?.lineups ?? [] }));
 for (const round of played) {
   const slugName = matchSlug(round);
   const hand = extrasFor(round, extras[slugName], slugName);
@@ -198,7 +200,7 @@ for (const round of played) {
   else if (estimated) shown = { periods: estimated, penalties: hand?.penalties ?? null, estimated: true };
   write(`zapas/${slugName}`, renderMatch({
     round, scorers: scorers.get(round.kickoff) ?? [], extras: shown, timeline: events,
-    lineups: game?.lineups ?? [], gameUrl: game?.url ?? round.url ?? null,
+    lineups: game?.lineups ?? [], season, gameUrl: game?.url ?? round.url ?? null,
     logos, photos, playerUrls, league: schedule.league, scheduleUrl: "../../rozpis/", updatedAt,
   }));
 }
