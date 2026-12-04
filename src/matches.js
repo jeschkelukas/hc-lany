@@ -128,8 +128,8 @@ const goalieNote = (stat) => {
 
 // Both line-ups from the public match page, home first like the score, grouped by position as on
 // GameStats: jersey number, player, goals, assists, points (zeros left blank) and penalty minutes
-// only when GameStats has any. Goalies show their goals against (goalieStats). HC Lány players
-// have their photo and link to their public GameStats page (new tab); opponents are plain text.
+// only when GameStats has any. Goalies show their goals against (goalieStats). Every name links to
+// the player's public GameStats page (new tab); HC Lány players have their photo.
 const lineupsHtml = (lineups, { logos, photos, playerUrls, goalies }) => {
   const showPim = lineups.some((l) => l.players.some((p) => p.pim));
   const cols = showPim ? 6 : 5;
@@ -140,7 +140,7 @@ const lineupsHtml = (lineups, { logos, photos, playerUrls, goalies }) => {
     const rows = lineup.players.map((p) => {
       const head = p.position && p.position !== position ? `<tr class="pos"><td colspan="${cols}">${escapeHtml(p.position)}</td></tr>` : "";
       position = p.position;
-      const url = us ? playerUrls.get(p.name) ?? (p.id ? `${GAMESTATS}/players/${p.id}` : null) : null;
+      const url = (us && playerUrls.get(p.name)) || (p.id ? `${GAMESTATS}/players/${p.id}` : null);
       const file = us ? photos.get(p.name) : null;
       const face = us ? (file ? `<img class="face" src="../../photos/${escapeHtml(file)}" alt="">` : PHOTO_PLACEHOLDER) : "";
       const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>` : escapeHtml(p.name);
