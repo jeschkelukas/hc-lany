@@ -65,21 +65,22 @@ const smallLogo = (name, logos) => {
 // "#18 Lukáš Jeschke" in the timeline vs "Jeschke Lukáš" in the roster: match on the set of words.
 export const nameKey = (name) => name.replace(/^#\d+\s*/, "").toLowerCase().split(/\s+/).sort().join(" ");
 
-export const renderTimeline = ({ round, events, handPeriods, logos, playerUrls = new Map(), photos = new Map() }) => {
+export const renderTimeline = ({ round, events, handPeriods, logos, playerUrls = new Map(), opponentUrls = new Map(), photos = new Map() }) => {
   const urlByKey = new Map([...playerUrls].map(([name, url]) => [nameKey(name), url]));
+  const opponentByKey = new Map([...opponentUrls].map(([name, url]) => [nameKey(name), url]));
+  const link = (name, url) => (url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>` : escapeHtml(name));
   const photoByKey = new Map([...photos].map(([name, file]) => [nameKey(name), file]));
 
-  // Names without jersey numbers; HC Lány players get a small photo and link to their public
-  // GameStats page (new tab, the detail sits in an iframe). Opponents have neither.
+  // Names without jersey numbers, linked to the player's public GameStats page (new tab, the
+  // detail sits in an iframe); HC Lány players also get a small photo. Opponents link through
+  // their line-up (opponentUrls).
   const who = (label, team) => {
     const name = label.replace(/^#\d+\s*/, "");
-    if (team !== TEAM) return escapeHtml(name);
     const key = nameKey(name);
+    if (team !== TEAM) return link(name, opponentByKey.get(key));
     const file = photoByKey.get(key);
-    const url = urlByKey.get(key);
     const face = file ? `<img class="tl-face" src="../../photos/${escapeHtml(file)}" alt="">` : "";
-    const text = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>` : escapeHtml(name);
-    return `${face}${text}`;
+    return `${face}${link(name, urlByKey.get(key))}`;
   };
   const goals = withPeriods(events, handPeriods);
   if (!goals.length) return "";

@@ -89,8 +89,8 @@ The exact HTML pasted into each page of the club website is kept in `embeds/` as
   games up to and including this one (`Ø 3,80 v sezóně`, from the second game on), counted like
   the goalie table in the scoring widget, so after the latest game both show the same number.
   Opponents get no average (only their games against HC Lány are read). Every player in the
-  line-ups and HC Lány players in the timeline (via the line-up id when a player is not in the
-  roster yet) link to their public GameStats page in a new tab. "GameStats" in the footer links
+  line-ups and in the timeline links to their public GameStats page in a new tab (opponents in
+  the timeline and HC Lány players not in the roster yet via their line-up id). "GameStats" in the footer links
   to the game's own page there. A game without line-ups falls back to the "Body HC Lány" points table built
   from the player pages. A game in progress shows LIVE and the period instead of the result. Opened from the homepage overview
   it uses the overview's dark colours (`?dark`). HC Lány players in the timeline (scorer and

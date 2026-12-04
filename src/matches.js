@@ -181,7 +181,9 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], se
     ...(ourLineup?.players ?? []).filter((p) => p.id).map((p) => [p.name, `${GAMESTATS}/players/${p.id}`]),
     ...playerUrls,
   ]);
-  const timelineHtml = timeline ? renderTimeline({ round, events: timeline, handPeriods: extras?.estimated ? null : extras?.periods, logos, playerUrls: ourUrls, photos }) : "";
+  const opponentUrls = new Map(lineups.filter((l) => l.team !== TEAM).flatMap((l) => l.players)
+    .filter((p) => p.id).map((p) => [p.name, `${GAMESTATS}/players/${p.id}`]));
+  const timelineHtml = timeline ? renderTimeline({ round, events: timeline, handPeriods: extras?.estimated ? null : extras?.periods, logos, playerUrls: ourUrls, opponentUrls, photos }) : "";
   const missing = listedGoals < ourGoals
     ? `<p class="note">GameStats zatím nemá u ${ourGoals - listedGoals === 1 ? "1 gólu" : `${ourGoals - listedGoals} gólů`} HC Lány zapsaného střelce.</p>`
     : "";
