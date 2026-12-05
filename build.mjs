@@ -123,21 +123,29 @@ const rosterChanged = JSON.stringify(roster) !== JSON.stringify(archive?.rosterI
 const lineOf = (p) => `${p.gp}|${p.g}|${p.a}|${p.pts}`;
 const archivedLine = new Map((sameSeason ? archive?.scoring?.players ?? [] : []).map((p) => [p.name, lineOf(p)]));
 const scoredGames = (s) => s?.matches?.filter((m) => m.score).length ?? -1;
+const playedSoFar = schedule.matches.filter((m) => m.kickoff && m.score).length;
 const refreshPlayers = !sameSeason || !archive?.roster || rosterChanged
   || scoring.players.some((p) => archivedLine.get(p.name) !== lineOf(p))
   || scoredGames(schedule) !== scoredGames(archive?.schedule)
   || !existsSync(`data/archive/${pragueDate(updatedAt)}.json`)
-  || Object.values(archive?.roster ?? {}).some((s) => s.position === GOALIE && !s.games);
+  || Object.values(archive?.roster ?? {}).some((s) => (s.position === GOALIE && !s.games) || s.gp > playedSoFar);
 const rosterNames = new Set(roster.map((r) => r.name));
 const playerTargets = [
   ...roster.map((r) => ({ name: r.name, url: playerUrl(r.id) })),
   ...scoring.players.filter((p) => !rosterNames.has(p.name)).map((p) => ({ name: p.name, url: p.url })),
 ];
 const pages = refreshPlayers ? await fetchPlayerPages(playerTargets) : new Map();
-// Within a season games played never go down; a thinner page keeps the archived line.
+// Within a season games played never go down; a thinner page keeps the archived line. A line with
+// more games than HC Lány has played is a misread page (2026-12: the season "2026/27" read as 2026
+// games) and is dropped, archived or fresh.
+const plausible = (line, name) => {
+  if (!line || line.gp <= playedSoFar) return line;
+  console.warn(`roster: ${name} has ${line.gp} games, more than the ${playedSoFar} played, ignoring that line`);
+  return null;
+};
 const rosterStats = Object.fromEntries(roster.map(({ name, id }) => {
-  const page = pages.get(name);
-  const old = sameSeason ? archive?.roster?.[name] : null;
+  const page = plausible(pages.get(name), name);
+  const old = sameSeason ? plausible(archive?.roster?.[name], name) : null;
   const fresh = page && { id, number: page.number, position: page.position, gp: page.gp, g: page.g, a: page.a, pts: page.pts, pim: page.pim, photoUrl: page.photoUrl };
   // Goalies keep the games they were listed in, for their goals against (buildGoalies).
   if (fresh && page.position === GOALIE) fresh.games = page.matches.map((m) => m.kickoff).sort();

@@ -218,6 +218,9 @@ history of `data/snapshot.json` holds every state since the first build.
   download comes back thinner than the snapshot (a GameStats glitch, an empty page), the
   build keeps the archived data for that part and logs a warning. Per game, the list with
   more recorded goals and assists wins. A new season (different league label) starts fresh.
+- A player's season line with more games than HC Lány has played is a misread page: it is
+  dropped (fresh or archived) and the player pages are read again. Player-page columns are
+  looked up by their header (Z, G, A, B, TM, #), not by position.
 - If GameStats cannot be read or parsed at all, the build fails and GitHub Pages keeps
   serving the previous version. If the club website is down, the schedule is published
   without recap links.

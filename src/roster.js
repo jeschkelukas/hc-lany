@@ -1,4 +1,4 @@
-import { GAMESTATS, decode, stripTags } from "./page.js";
+import { GAMESTATS, TEAM, decode, stripTags } from "./page.js";
 import { parsePlayerMatches } from "./matches.js";
 
 // Public GameStats player pages (no login): photo, jersey number, position, the season line
@@ -7,16 +7,31 @@ import { parsePlayerMatches } from "./matches.js";
 
 const CONCURRENCY = 4;
 
+// The season table has one row per season, competition and team, with columns looked up by their
+// header (since 2026-12 it starts with Sezóna, Soutěž, Tým, # before Z G A B TM; reading cells by
+// position turned "2026/27" into 2026 games). The newest season's HC Lány row is used.
+const parseSeason = (html) => {
+  const table = html.split("Sezónní statistiky")[1]?.split("</table>")[0] ?? "";
+  const head = [...(table.match(/<thead>([\s\S]*?)<\/thead>/)?.[1] ?? "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)]
+    .map((m) => stripTags(m[1]).trim());
+  const col = (label) => head.indexOf(label);
+  const rows = [...(table.split("<tbody>")[1] ?? "").matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+    .map(([, row]) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => stripTags(m[1]).trim()));
+  if (col("Z") < 0) throw new Error("player page: season table without a Z column");
+  const ours = rows.filter((r) => col("Tým") < 0 || r[col("Tým")] === TEAM);
+  const newest = ours.sort((x, y) => (y[col("Sezóna")] ?? "").localeCompare(x[col("Sezóna")] ?? ""))[0] ?? [];
+  const num = (label) => Number.parseInt(newest[col(label)] ?? "", 10) || 0;
+  return { number: num("#") || null, gp: num("Z"), g: num("G"), a: num("A"), pts: num("B"), pim: num("TM") };
+};
+
 export const parsePlayerPage = (html) => {
   const photo = html.match(/<img src="(\/uploads\/players\/[^"]+)"/);
-  const number = html.match(/<span class="badge[^"]*">#(\d+)<\/span>/);
+  const badge = html.match(/<span class="badge[^"]*">#(\d+)<\/span>/);
   const position = html.match(/<h1[^>]*>[^<]*<\/h1>\s*<p class="mb-0 text-secondary">([^<·]+)/);
-  const season = html.split("Sezónní statistiky")[1]?.split("</table>")[0] ?? "";
-  const line = [...season.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => Number.parseInt(stripTags(m[1]), 10) || 0);
-  const [gp = 0, g = 0, a = 0, pts = 0, pim = 0] = line;
+  const { number, gp, g, a, pts, pim } = parseSeason(html);
   return {
     photoUrl: photo ? new URL(decode(photo[1]), GAMESTATS).href : null,
-    number: number ? Number(number[1]) : null,
+    number: number ?? (badge ? Number(badge[1]) : null),
     position: position ? decode(position[1]).trim() : null,
     gp, g, a, pts, pim,
     matches: parsePlayerMatches(html),
