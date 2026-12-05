@@ -1036,6 +1036,11 @@
     },
     "2026-11-20-mladotice": {
       "penalties": "0:2"
+    },
+    "2026-12-04-rynholec": {
+      "notes": [
+        "#20 Brejník – 1. gól BNB Cup – vs. Rynholec – 4.12.26 – 2. tř. 8:46"
+      ]
     }
   },
   "matchGames": {
@@ -2524,7 +2529,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-05T07:52:39.108Z"
+      "checkedAt": "2026-12-05T08:05:25.894Z"
     },
     "2026-12-04-rynholec": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f",
@@ -2990,7 +2995,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-05T07:52:39.108Z"
+      "checkedAt": "2026-12-05T08:05:25.894Z"
     }
   }
 }
