@@ -324,14 +324,15 @@ home:away. It warns in the log when the periods do not add up to the final score
 ```json
 "matchExtras": {
   "2026-11-16-sykorice": { "penalties": "4:2" },
-  "2026-12-04-rynholec": { "notes": ["#20 Brejník – 1. gól BNB Cup – vs. Rynholec – 4.12.26 – 2. tř. 8:46"] }
+  "2026-12-04-rynholec": { "notes": [{ "player": "Brejník Petr", "text": "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány." }] }
 }
 ```
 
-`notes` are milestones (a first goal, a hat-trick, …) shown as written, in capitals, in a strip
-under the score box, one per line. The club uses the NHL milestone style: number and name, the
-milestone, opponent, date, period and time in the period. Periods here are 15 minutes, so a goal
-at 23:46 on GameStats is `2. tř. 8:46`.
+`notes` are milestones (a first goal, a hat-trick, …) shown in a rounded "Zajímavost" info panel
+under the score box, one panel per note. A note is plain Czech text, or `{ player, text }`: the
+HC Lány player (GameStats name, "Surname First") is put in front of the text as "First Surname"
+with his photo, his jersey number from the line-up and a link to his GameStats page. Periods
+here are 15 minutes, so a goal at 23:46 on GameStats is in the 2nd period at 8:46.
 
 Any field may be left out when it is not known. GameStats' own goals by period win over
 hand-entered ones (the build warns when they differ; in Dec 2026 the club's report for

@@ -93,6 +93,25 @@ const extrasLines = (extras) => {
   return periods + penalties;
 };
 
+// Hand-entered milestones (extras.js) as an info panel under the score box. A note with a player
+// starts with his photo, "First Surname" (GameStats has "Surname First"), linked to his GameStats
+// page, and his jersey number from the line-up.
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>';
+const notesHtml = (notes, { lineup, playerUrls, photos }) => notes.map((n) => {
+  let who = "";
+  if (n.player) {
+    const [surname, ...first] = n.player.split(" ");
+    const shown = [...first, surname].join(" ");
+    const url = playerUrls.get(n.player);
+    const number = lineup?.players.find((p) => p.name === n.player)?.number;
+    const file = photos.get(n.player);
+    const face = file ? `<img class="fact-face" src="../../photos/${escapeHtml(file)}" alt="">` : "";
+    const name = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(shown)}</a>` : escapeHtml(shown);
+    who = `${face}<b class="fact-who">${name}${number ? ` <span class="fact-num">#${escapeHtml(number)}</span>` : ""}</b> `;
+  }
+  return `<aside class="fact"><div class="fact-label">${STAR}Zajímavost</div><p class="fact-body">${who}${escapeHtml(n.text)}</p></aside>`;
+}).join("");
+
 const GOALIE = "Brankář";
 const decimal = (x) => x.toFixed(2).replace(".", ",");
 
@@ -197,11 +216,11 @@ export const renderMatch = ({ round, scorers, extras, notes = [], timeline, line
 <style>
   :root {
     --bg: #fff; --card: #f6f8fa; --line: #dfe4ea; --fg: #1b2430; --dim: #6b7684; --accent: #1f4fa3;
-    --hl: #1f4fa3; --win: #2e7d4f; --draw: #6b7684; --loss: #c8202f; --ph-bg: #dfe4ea; --ph-fg: #a9b4c0;
+    --hl: #1f4fa3; --win: #2e7d4f; --draw: #6b7684; --loss: #c8202f; --ph-bg: #dfe4ea; --ph-fg: #a9b4c0; --fact-bg: #eef3fb;
     --display: "Oswald", "Arial Narrow", Impact, sans-serif;
   }
   /* Opened from the dark homepage overview (?dark): match its dark-blue box. */
-  html.dark { --bg: #1e3645; --card: #254252; --line: rgba(255,255,255,.09); --fg: #eef3f7; --dim: #9db2c1; --accent: #f5c518; --hl: #f5c518; --ph-bg: #36556a; --ph-fg: #6f8ba0; }
+  html.dark { --bg: #1e3645; --card: #254252; --line: rgba(255,255,255,.09); --fg: #eef3f7; --dim: #9db2c1; --accent: #f5c518; --hl: #f5c518; --ph-bg: #36556a; --ph-fg: #6f8ba0; --fact-bg: rgba(245,197,24,.1); }
   * { box-sizing: border-box; }
   /* The detail opens inside fixed-height iframes with scrolling="no" (schedule 940 px, overview
      670 px); the body is its own scroll container, so a long timeline still scrolls. With the
@@ -233,8 +252,16 @@ export const renderMatch = ({ round, scorers, extras, notes = [], timeline, line
   @keyframes live { 50% { opacity: .55; } }
   h2 { font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin: 28px 0 10px; }
   .hero + h2, .hero + section h2 { margin-top: 18px; }
-  /* Hand-entered milestone ("#20 Brejník – 1. gól BNB Cup – …"), styled like a TV graphic. */
-  .milestone { margin: 10px 0 0; padding: 7px 12px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--hl); border-radius: 0 6px 6px 0; font: 600 14px/1.3 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+  /* Hand-entered milestone ("Petr Brejník vstřelil svůj první gól…"): a rounded info panel. */
+  .fact { margin: 12px 0 0; padding: 10px 14px 12px; background: var(--fact-bg); border: 1px solid var(--hl); border-radius: 12px; }
+  .fact-label { display: flex; align-items: center; gap: 6px; font: 600 12px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin-bottom: 6px; }
+  .fact-label svg { width: 16px; height: 16px; flex: 0 0 16px; }
+  .fact-body { margin: 0; font-size: 16px; line-height: 1.45; overflow: hidden; }
+  .fact-face { float: left; width: 33px; height: 44px; object-fit: cover; border-radius: 4px; margin: 2px 10px 0 0; }
+  .fact-who { font: 600 18px/1.2 var(--display); letter-spacing: .02em; }
+  .fact-who a { color: var(--hl); text-decoration: none; }
+  .fact-who a:hover { text-decoration: underline; }
+  .fact-num { color: var(--dim); font-weight: 500; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th { font-size: 11px; color: var(--dim); font-weight: normal; text-align: left; padding: 2px 6px; border-bottom: 2px solid var(--hl); }
   td { padding: 1px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -288,7 +315,7 @@ export const renderMatch = ({ round, scorers, extras, notes = [], timeline, line
   <div class="label"><span>${round.round ? `${round.round}. kolo · ` : ""}${escapeHtml(when.day)} · ${escapeHtml(when.time)}</span><span class="pill ${res.cls}">${escapeHtml(res.text)}</span></div>
   <div class="match">${side(round.home)}<div class="score"><b>${round.score[0]}:${round.score[1]}</b>${extrasLines(extras)}</div>${side(round.away)}</div>
 </section>
-${notes.map((n) => `<p class="milestone">${escapeHtml(n)}</p>`).join("")}
+${notesHtml(notes, { lineup: ourLineup, playerUrls: ourUrls, photos })}
 ${timelineHtml}${lineups.length === 2 ? `${lineupsHtml(lineups, { logos, photos, playerUrls: ourUrls, goalies: goalieStats(round, lineups, season) })}${missing}` : `<section>
 <h2>Body ${escapeHtml(TEAM)}</h2>
 ${scorers.length ? `<table class="pts-table"><thead><tr><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="empty">V tomto zápase nemá žádný hráč HC Lány zapsaný bod.</p>'}

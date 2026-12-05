@@ -1039,7 +1039,10 @@
     },
     "2026-12-04-rynholec": {
       "notes": [
-        "#20 Brejník – 1. gól BNB Cup – vs. Rynholec – 4.12.26 – 2. tř. 8:46"
+        {
+          "player": "Brejník Petr",
+          "text": "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány."
+        }
       ]
     }
   },
