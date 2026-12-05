@@ -323,11 +323,17 @@ home:away. It warns in the log when the periods do not add up to the final score
 
 ```json
 "matchExtras": {
-  "2026-11-16-sykorice": { "penalties": "4:2" }
+  "2026-11-16-sykorice": { "penalties": "4:2" },
+  "2026-12-04-rynholec": { "notes": ["#20 Brejník – 1. gól BNB Cup – vs. Rynholec – 4.12.26 – 2. tř. 8:46"] }
 }
 ```
 
-Either field may be left out when it is not known. GameStats' own goals by period win over
+`notes` are milestones (a first goal, a hat-trick, …) shown as written, in capitals, in a strip
+under the score box, one per line. The club uses the NHL milestone style: number and name, the
+milestone, opponent, date, period and time in the period. Periods here are 15 minutes, so a goal
+at 23:46 on GameStats is `2. tř. 8:46`.
+
+Any field may be left out when it is not known. GameStats' own goals by period win over
 hand-entered ones (the build warns when they differ; in Dec 2026 the club's report for
 Kralovice had 2:1, 2:1, 0:4 where GameStats has 1:1, 3:1, 0:4, and the hand-entered periods
 were removed); hand-entered periods win only over the estimate from the goal times (see

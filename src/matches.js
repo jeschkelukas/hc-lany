@@ -162,7 +162,7 @@ const smallLogo = (name, logos) => {
 
 const PHOTO_PLACEHOLDER = '<svg class="face" viewBox="0 0 24 32" aria-hidden="true"><rect width="24" height="32" rx="3" fill="var(--ph-bg)"/><circle cx="12" cy="12" r="5" fill="var(--ph-fg)"/><path d="M3 32c0-6 4-10 9-10s9 4 9 10z" fill="var(--ph-fg)"/></svg>';
 
-export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], season = [], gameUrl = null, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
+export const renderMatch = ({ round, scorers, extras, notes = [], timeline, lineups = [], season = [], gameUrl = null, logos, photos, playerUrls = new Map(), league, scheduleUrl, updatedAt }) => {
   const when = formatKickoff(round.kickoff);
   const res = resultOf(round);
   const ourGoals = round.home === TEAM ? round.score[0] : round.score[1];
@@ -233,6 +233,8 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], se
   @keyframes live { 50% { opacity: .55; } }
   h2 { font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hl); margin: 28px 0 10px; }
   .hero + h2, .hero + section h2 { margin-top: 18px; }
+  /* Hand-entered milestone ("#20 Brejník – 1. gól BNB Cup – …"), styled like a TV graphic. */
+  .milestone { margin: 10px 0 0; padding: 7px 12px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--hl); border-radius: 0 6px 6px 0; font: 600 14px/1.3 var(--display); letter-spacing: .05em; text-transform: uppercase; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th { font-size: 11px; color: var(--dim); font-weight: normal; text-align: left; padding: 2px 6px; border-bottom: 2px solid var(--hl); }
   td { padding: 1px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -286,6 +288,7 @@ export const renderMatch = ({ round, scorers, extras, timeline, lineups = [], se
   <div class="label"><span>${round.round ? `${round.round}. kolo · ` : ""}${escapeHtml(when.day)} · ${escapeHtml(when.time)}</span><span class="pill ${res.cls}">${escapeHtml(res.text)}</span></div>
   <div class="match">${side(round.home)}<div class="score"><b>${round.score[0]}:${round.score[1]}</b>${extrasLines(extras)}</div>${side(round.away)}</div>
 </section>
+${notes.map((n) => `<p class="milestone">${escapeHtml(n)}</p>`).join("")}
 ${timelineHtml}${lineups.length === 2 ? `${lineupsHtml(lineups, { logos, photos, playerUrls: ourUrls, goalies: goalieStats(round, lineups, season) })}${missing}` : `<section>
 <h2>Body ${escapeHtml(TEAM)}</h2>
 ${scorers.length ? `<table class="pts-table"><thead><tr><th>Hráč</th><th class="n">G</th><th class="n">A</th><th class="n">B</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="empty">V tomto zápase nemá žádný hráč HC Lány zapsaný bod.</p>'}

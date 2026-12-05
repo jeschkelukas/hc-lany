@@ -207,7 +207,7 @@ for (const round of played) {
   if (official) shown = { periods: official, penalties: hand?.penalties ?? null };
   else if (estimated) shown = { periods: estimated, penalties: hand?.penalties ?? null, estimated: true };
   write(`zapas/${slugName}`, renderMatch({
-    round, scorers: scorers.get(round.kickoff) ?? [], extras: shown, timeline: events,
+    round, scorers: scorers.get(round.kickoff) ?? [], extras: shown, notes: hand?.notes ?? [], timeline: events,
     lineups: game?.lineups ?? [], season, gameUrl: game?.url ?? round.url ?? null,
     logos, photos, playerUrls, league: schedule.league, scheduleUrl: "../../rozpis/", updatedAt,
   }));

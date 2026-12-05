@@ -1,7 +1,8 @@
 import { TEAM } from "./page.js";
 
 // Hand-entered match details GameStats does not have: penalties (GameStats publishes no penalty
-// events), and period scores for a game whose public match page has none. They live only
+// events), period scores for a game whose public match page has none, and notes (milestones such
+// as a player's first goal, shown as written under the score box). They live only
 // in the snapshot (data/snapshot.json -> "matchExtras"), keyed by the match detail slug
 // ("2026-11-16-sykorice"), and every build carries them over into the new snapshot. Values use
 // the club's own notation: HC Lány first, whether at home or away.
@@ -22,7 +23,8 @@ export const extrasFor = (round, extra, slugName) => {
     console.warn(`matchExtras: ${slugName} has a value that is not "x:y", ignoring it`);
     return null;
   }
-  const result = { periods: periods.map(orient), penalties: penalties ? orient(penalties) : null };
+  const notes = (extra.notes ?? []).filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim());
+  const result = { periods: periods.map(orient), penalties: penalties ? orient(penalties) : null, notes };
   if (periods.length) {
     const total = result.periods.reduce(([h, a], [ph, pa]) => [h + ph, a + pa], [0, 0]);
     if (total[0] !== round.score[0] || total[1] !== round.score[1]) {
