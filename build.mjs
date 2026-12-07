@@ -20,10 +20,14 @@ const write = (path, html) => {
   writeFileSync(`dist/${path}/index.html`, html);
 };
 
-const download = async (url) => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
-  return res.text();
+// GameStats now and then drops connections or answers 5xx for a moment: retry twice, 5 s and 10 s apart.
+const download = async (url, retries = 2, waitMs = 5000) => {
+  const res = await fetch(url).catch((error) => ({ ok: false, status: 0, error }));
+  if (res.ok) return res.text();
+  const outage = res.status === 0 || res.status >= 500;
+  if (!outage || retries <= 0) throw new Error(`${url} ${res.status ? `returned ${res.status}` : `unreachable (${res.error?.message})`}`);
+  await new Promise((r) => setTimeout(r, waitMs));
+  return download(url, retries - 1, waitMs * 2);
 };
 
 const updatedAt = new Date();
