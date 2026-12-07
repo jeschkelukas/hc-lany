@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { GOALIE, ROSTER, SOURCE, TEAM, buildGoalies, buildTable, parseTeamScoring, playerUrl, renderPage } from "./src/scoring.js";
 import { STANDINGS_SOURCE, parseStandings, renderStandings } from "./src/standings.js";
 import { SCHEDULE_SOURCE, SEASON_START, buildRounds, parseLeagueMatches, parseSchedule, renderSchedule } from "./src/schedule.js";
@@ -25,13 +25,21 @@ const download = async (url, retries = 2, waitMs = 5000) => {
   const res = await fetch(url).catch((error) => ({ ok: false, status: 0, error }));
   if (res.ok) return res.text();
   const outage = res.status === 0 || res.status >= 500;
-  if (!outage || retries <= 0) throw new Error(`${url} ${res.status ? `returned ${res.status}` : `unreachable (${res.error?.message})`}`);
+  if (!outage || retries <= 0) throw Object.assign(new Error(`${url} ${res.status ? `returned ${res.status}` : `unreachable (${res.error?.message})`}`), { outage });
   await new Promise((r) => setTimeout(r, waitMs));
   return download(url, retries - 1, waitMs * 2);
 };
 
 const updatedAt = new Date();
-const [statsHtml, overviewHtml, scheduleHtml] = await Promise.all([SOURCE, STANDINGS_SOURCE, SCHEDULE_SOURCE].map(download));
+// GameStats still down after the retries: keep the deployed widgets and the snapshot as they are and
+// end green (skipped=true tells the workflow to skip the snapshot and deploy); the next run tries again.
+// Anything else (a changed page, a bug) still fails the job.
+const [statsHtml, overviewHtml, scheduleHtml] = await Promise.all([SOURCE, STANDINGS_SOURCE, SCHEDULE_SOURCE].map(download)).catch((error) => {
+  if (!error.outage) throw error;
+  console.log(`::warning::GameStats unreachable, widgets kept as they are: ${error.message}`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "skipped=true\n");
+  process.exit(0);
+});
 
 // A failed parse throws, so the job fails and GitHub Pages keeps serving the previous version.
 const freshScoring = parseTeamScoring(statsHtml, TEAM);

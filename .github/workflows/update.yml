@@ -34,7 +34,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      full: ${{ steps.gate.outputs.full }}
+      # False also when build.mjs found GameStats down and kept the deployed widgets.
+      full: ${{ steps.gate.outputs.full == 'true' && steps.build.outputs.skipped != 'true' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -51,14 +52,15 @@ jobs:
       - if: steps.gate.outputs.full == 'true'
         run: sudo apt-get install -y -qq --no-install-recommends imagemagick >/dev/null
       # Everything comes from public GameStats pages; no login, no secrets.
-      - if: steps.gate.outputs.full == 'true'
+      - id: build
+        if: steps.gate.outputs.full == 'true'
         run: node build.mjs
         env:
           REFRESH_GAMES: ${{ inputs.refresh_games }}
       # Archive the data snapshot (only when it changed); git history is the backup of every state.
       # Pushes made with the workflow token do not trigger another run.
       - name: Save data snapshot
-        if: steps.gate.outputs.full == 'true'
+        if: steps.gate.outputs.full == 'true' && steps.build.outputs.skipped != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +69,7 @@ jobs:
             git commit -m "data: snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase --quiet && git push --quiet || echo "::warning::snapshot push failed, will retry next run"
           fi
-      - if: steps.gate.outputs.full == 'true'
+      - if: steps.gate.outputs.full == 'true' && steps.build.outputs.skipped != 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
