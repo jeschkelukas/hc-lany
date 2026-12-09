@@ -28,6 +28,9 @@ const decide = async () => {
   const changed = fresh.matches.find((m) => m.score && !m.live
     && (JSON.stringify(m.score) !== JSON.stringify(known.get(key(m))?.score ?? null) || known.get(key(m))?.live));
   if (changed) return `result ${changed.home} – ${changed.away} ${changed.score.join(":")}`;
+  // A game moved to another date or time (or a new game added) changes the schedule right away too.
+  const moved = fresh.matches.find((m) => !known.has(key(m)));
+  if (moved) return `schedule ${moved.home} – ${moved.away} ${moved.kickoff}`;
 
   const stamp = await fetch(`${PAGES_URL}/build.json?t=${now.getTime()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!stamp?.builtAt) return "last build unknown";

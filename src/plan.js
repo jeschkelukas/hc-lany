@@ -1,7 +1,8 @@
 // How often the expensive parts run. Every trigger (cron-job.org) first does a quick check
 // (gate.mjs: the public schedule plus the time of the last deploy); the full build runs only
-// when a result is new or changed, the last full build is older than FULL_EVERY, or HC Lány is
-// playing right now and the last full build is older than LIVE_EVERY.
+// when a result is new or changed, a game moved to another date or time, the last full build is
+// older than FULL_EVERY, or HC Lány is playing right now and the last full build is older than
+// LIVE_EVERY.
 
 export const PAGES_URL = "https://jeschkelukas.github.io/hc-lany";
 const MINUTE = 60_000;
