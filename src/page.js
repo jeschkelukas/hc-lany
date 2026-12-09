@@ -110,6 +110,9 @@ export const renderShell = ({ title, body, legend, sourceUrl, updatedAt }) => `<
   .me { font-weight: bold; }
   .moved { color: var(--loss); }
   table.schedule td.res { white-space: nowrap; text-align: center; }
+  /* The club site's content column is about 600 px wide: long team names wrap instead of widening the table. */
+  table.schedule td.team { white-space: normal; line-height: 1.2; }
+  @media (max-width: 720px) { table.schedule .yr { display: none; } }
   .score { display: inline-grid; grid-template-columns: 1.35em .45em 1.35em; align-items: center; font-weight: bold; vertical-align: middle; }
   .score .h { text-align: right; } .score .colon { text-align: center; } .score .a { text-align: left; }
   .score .wide { grid-column: 1 / -1; text-align: center; font-weight: bold; }

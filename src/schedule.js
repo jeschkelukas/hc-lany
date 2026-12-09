@@ -56,7 +56,8 @@ const DAY_MS = 86_400_000;
 const dayOf = (key) => Date.parse(`${key.slice(0, 10)}T00:00:00Z`);
 
 // A bye round has no date of its own: it is the Monday–Sunday week halfway between the
-// planned kick-offs of the neighbouring rounds.
+// planned kick-offs of the neighbouring rounds. `key` (its Monday) places it among the games by date.
+// The years sit in .yr spans, which the schedule hides in medium-width iframes.
 const byeWeek = (index) => {
   const before = FIXTURES.slice(0, index).findLast((f) => f.planned);
   const after = FIXTURES.slice(index + 1).find((f) => f.planned);
@@ -65,10 +66,12 @@ const byeWeek = (index) => {
   const monday = new Date(Date.UTC(mid.getUTCFullYear(), mid.getUTCMonth(), mid.getUTCDate()) - ((mid.getUTCDay() + 6) % 7) * DAY_MS);
   const sunday = new Date(monday.getTime() + 6 * DAY_MS);
   const short = (d) => `${d.getUTCDate()}.${d.getUTCMonth() + 1}.`;
-  const from = monday.getUTCFullYear() === sunday.getUTCFullYear() ? short(monday) : `${short(monday)}${monday.getUTCFullYear()}`;
+  const year = (d) => `<span class="yr">${d.getUTCFullYear()}</span>`;
+  const from = monday.getUTCFullYear() === sunday.getUTCFullYear() ? short(monday) : `${short(monday)}${year(monday)}`;
   const sameMonth = monday.getUTCMonth() === sunday.getUTCMonth();
   return {
-    full: `${from}–${short(sunday)}${sunday.getUTCFullYear()}`,
+    key: monday.toISOString().slice(0, 10),
+    full: `${from}–${short(sunday)}${year(sunday)}`,
     compact: `${sameMonth ? `${monday.getUTCDate()}.` : short(monday)}–${short(sunday)}`,
   };
 };
@@ -78,6 +81,9 @@ export const formatKickoff = (key) => {
   const weekday = WEEKDAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
   return { day: `${weekday} ${d}.${mo}.${y}`, time: key.slice(11) || "čas upřesníme", tbd: !key.slice(11) };
 };
+
+// The schedule's date with the year in a .yr span, hidden in medium-width iframes ("Pá 18.12.").
+const dayHtml = (key) => escapeHtml(formatKickoff(key).day).replace(/(\d{4})$/, '<span class="yr">$1</span>');
 
 const parseScore = (text) => {
   const m = text.match(/(\d+)\s*:\s*(\d+)/);
@@ -141,7 +147,7 @@ export const parseSchedule = (html, team) => {
 };
 
 // Joins the static draw with live GameStats data by home/away pair (unique within a season).
-// Matches GameStats has but the draw does not (e.g. a play-off) are appended without a round.
+// Matches GameStats has but the draw does not (e.g. a play-off) are placed by date without a round.
 export const buildRounds = (matches, reports = []) => {
   const pairKey = (m) => `${m.home}|${m.away}`;
   const live = new Map(matches.map((m) => [pairKey(m), m]));
@@ -161,14 +167,16 @@ export const buildRounds = (matches, reports = []) => {
     const opponent = r.home === TEAM ? r.away : r.home;
     return { ...r, reportUrl: findReport(reports, { opponent, ours, theirs, kickoff: r.kickoff }) };
   };
-  // Each friendly goes before the first dated game after it.
-  const placed = [...rounds, ...extra];
-  for (const e of EXHIBITIONS) {
-    const at = placed.findIndex((r) => r.kickoff && r.kickoff > e.date);
-    const row = { ...e, exhibition: true, round: null, kickoff: e.date, planned: e.date, score: e.score ?? null, note: "", url: null };
-    placed.splice(at < 0 ? placed.length : at, 0, row);
-  }
-  return placed.map(withReport);
+  // Rows follow the actual dates: a moved game sits where it is now played (still with its round),
+  // a bye at its week, a friendly before the games of its day. The sort is stable, so rows without a
+  // date keep the place after the row before them.
+  const friendlies = EXHIBITIONS.map((e) => ({ ...e, exhibition: true, round: null, kickoff: e.date, planned: e.date, score: e.score ?? null, note: "", url: null }));
+  let last = "";
+  const keyed = [...rounds, ...friendlies, ...extra].map((r) => {
+    last = (r.bye ? r.week?.key : r.kickoff) ?? last;
+    return { r, key: last };
+  });
+  return keyed.sort((a, b) => a.key.localeCompare(b.key)).map(({ r }) => withReport(r));
 };
 
 const outcome = (match) => {
@@ -190,11 +198,11 @@ const kickoffCells = (r) => {
   const now = formatKickoff(r.kickoff);
   const nowShort = `${shortDate(r.kickoff)} <span class="muted">${escapeHtml(now.time)}</span>`;
   if (!r.planned || r.planned === r.kickoff) {
-    return `<td class="wide-only">${escapeHtml(now.day)}</td><td class="wide-only muted">${escapeHtml(now.time)}</td><td class="narrow-only">${nowShort}</td>`;
+    return `<td class="wide-only">${dayHtml(r.kickoff)}</td><td class="wide-only muted">${escapeHtml(now.time)}</td><td class="narrow-only">${nowShort}</td>`;
   }
   const was = formatKickoff(r.planned);
   const stack = (old, current) => `<s class="muted">${old}</s><br><span class="moved">${current}</span>`;
-  return `<td class="wide-only">${stack(escapeHtml(was.day), escapeHtml(now.day))}</td><td class="wide-only">${stack(escapeHtml(was.time), escapeHtml(now.time))}</td>`
+  return `<td class="wide-only">${stack(dayHtml(r.planned), dayHtml(r.kickoff))}</td><td class="wide-only">${stack(escapeHtml(was.time), escapeHtml(now.time))}</td>`
     + `<td class="narrow-only">${stack(shortDate(r.planned), `${shortDate(r.kickoff)} ${escapeHtml(now.time)}`)}</td>`;
 };
 
@@ -242,12 +250,12 @@ export const renderSchedule = ({ league, matches, reports, logos, detailUrlOf = 
         ? `${place} · <a href="${escapeHtml(r.article)}" target="_top" title="Článek o akci na webu klubu">článek</a>`
         : place;
       const info = `<small>${escapeHtml(time)}</small><small>${links}</small>`;
-      return `<tr class="${cls}"><td class="exwhen wide-only" colspan="3"><b>${escapeHtml(when.day)}</b>${info}</td>`
+      return `<tr class="${cls}"><td class="exwhen wide-only" colspan="3"><b>${dayHtml(r.kickoff)}</b>${info}</td>`
         + `<td class="exwhen narrow-only" colspan="2"><b>${shortDate(r.kickoff)}</b>${info}</td>`
         + `<td class="team">${side(r.home)}</td><td class="res">${r.score ? resultCell(r, false, null) : label}</td><td class="team">${side(r.away)}</td></tr>`;
     }
     if (r.bye) {
-      return `${open}<td class="muted wide-only" colspan="2">${escapeHtml(r.week?.full ?? "")}</td><td class="muted narrow-only">${escapeHtml(r.week?.compact ?? "")}</td>`
+      return `${open}<td class="muted wide-only" colspan="2">${r.week?.full ?? ""}</td><td class="muted narrow-only">${escapeHtml(r.week?.compact ?? "")}</td>`
         + `<td colspan="3" class="c"><span class="pill d bye">volno</span></td></tr>`;
     }
     return `${open}${kickoffCells(r)}<td class="team">${side(r.home)}</td>
