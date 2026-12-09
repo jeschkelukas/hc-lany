@@ -83,17 +83,15 @@ const lastResultRow = (played, detailUrlOf) => {
 </section>`;
 };
 
-// The games after the next one: date, time, rink (as on hclany.cz, instead of home/away) and the
-// opponent. League games share one rink; a friendly names its own.
+// The games after the next one: date, time, the rink for league games (as on hclany.cz, instead of
+// home/away) or the friendly's name (Winter Classic, its rink in the tooltip), and the opponent.
 const UPCOMING = 3;
 const upcomingCard = (upcoming, logos) => {
   if (!upcoming.length) return "";
   const rows = upcoming.map((r) => {
     const opponent = r.home === TEAM ? r.away : r.home;
-    const venue = r.exhibition ? `Mimosoutěžní utkání ${r.label} · ${r.venue}` : LEAGUE_VENUE.venue;
-    const place = r.exhibition ? r.place : LEAGUE_VENUE.place;
     const when = formatKickoff(r.kickoff);
-    return `<tr><td class="dim">${escapeHtml(when.day)}</td><td class="dim">${when.tbd && r.ice ? `<span title="Led je zamluvený">${escapeHtml(r.ice.replace(/:00/g, ""))}</span>` : when.tbd ? '<span class="opt">čas upřesníme</span><span class="short" title="Čas upřesníme">čas ?</span>' : escapeHtml(when.time)}</td><td class="dim"><span title="${escapeHtml(venue)}">ZS ${escapeHtml(place)}</span></td><td class="wide"><span class="team">${logo(opponent, logos, "mini")}<span>${escapeHtml(opponent)}</span></span></td></tr>`;
+    return `<tr><td class="dim">${escapeHtml(when.day)}</td><td class="dim">${when.tbd && r.ice ? `<span title="Led je zamluvený">${escapeHtml(r.ice.replace(/:00/g, ""))}</span>` : when.tbd ? '<span class="opt">čas upřesníme</span><span class="short" title="Čas upřesníme">čas ?</span>' : escapeHtml(when.time)}</td><td class="dim">${r.exhibition ? `<span title="${escapeHtml(`Mimosoutěžní utkání · ${r.venue}`)}">${escapeHtml(r.label)}</span>` : `<span title="${escapeHtml(LEAGUE_VENUE.venue)}">ZS ${escapeHtml(LEAGUE_VENUE.place)}</span>`}</td><td class="wide"><span class="team">${logo(opponent, logos, "mini")}<span>${escapeHtml(opponent)}</span></span></td></tr>`;
   }).join("");
   return `<section class="card upcoming"><div class="label">Další zápasy</div><table><tbody>${rows}</tbody></table></section>`;
 };
