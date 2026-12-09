@@ -1,5 +1,5 @@
 import { AUTO_HEIGHT, TEAM, escapeHtml, formatTime, placeholderLogo } from "./page.js";
-import { buildRounds, formatKickoff } from "./schedule.js";
+import { LEAGUE_VENUE, buildRounds, formatKickoff } from "./schedule.js";
 
 // Compact homepage widget: next match, last result with form, mini standings and top scorers.
 // It sits in the club homepage's dark-blue intro box, so it uses the box colour as its background.
@@ -83,15 +83,17 @@ const lastResultRow = (played, detailUrlOf) => {
 </section>`;
 };
 
-// The games after the next one: date, home or away and the opponent.
+// The games after the next one: date, time, rink (as on hclany.cz, instead of home/away) and the
+// opponent. League games share one rink; a friendly names its own.
 const UPCOMING = 3;
 const upcomingCard = (upcoming, logos) => {
   if (!upcoming.length) return "";
   const rows = upcoming.map((r) => {
-    const home = r.home === TEAM;
-    const opponent = home ? r.away : r.home;
+    const opponent = r.home === TEAM ? r.away : r.home;
+    const venue = r.exhibition ? `Mimosoutěžní utkání ${r.label} · ${r.venue}` : LEAGUE_VENUE.venue;
+    const place = r.exhibition ? r.place : LEAGUE_VENUE.place;
     const when = formatKickoff(r.kickoff);
-    return `<tr><td class="dim">${escapeHtml(when.day)}</td><td class="dim">${when.tbd && r.ice ? `<span title="Led je zamluvený">${escapeHtml(r.ice.replace(/:00/g, ""))}</span>` : when.tbd ? '<span class="opt">čas upřesníme</span><span class="short" title="Čas upřesníme">čas ?</span>' : escapeHtml(when.time)}</td><td class="dim">${r.exhibition ? `<span title="${escapeHtml(`Mimosoutěžní utkání · ${r.venue}`)}">${escapeHtml(r.label)}</span>` : home ? "doma" : "venku"}</td><td class="wide"><span class="team">${logo(opponent, logos, "mini")}<span>${escapeHtml(opponent)}</span></span></td></tr>`;
+    return `<tr><td class="dim">${escapeHtml(when.day)}</td><td class="dim">${when.tbd && r.ice ? `<span title="Led je zamluvený">${escapeHtml(r.ice.replace(/:00/g, ""))}</span>` : when.tbd ? '<span class="opt">čas upřesníme</span><span class="short" title="Čas upřesníme">čas ?</span>' : escapeHtml(when.time)}</td><td class="dim"><span title="${escapeHtml(venue)}">ZS ${escapeHtml(place)}</span></td><td class="wide"><span class="team">${logo(opponent, logos, "mini")}<span>${escapeHtml(opponent)}</span></span></td></tr>`;
   }).join("");
   return `<section class="card upcoming"><div class="label">Další zápasy</div><table><tbody>${rows}</tbody></table></section>`;
 };

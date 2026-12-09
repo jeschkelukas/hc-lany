@@ -28,6 +28,9 @@ const FIXTURES = [
   { round: 18, home: "Lokomotiva", away: TEAM, planned: "2027-03-26 21:50" },
 ];
 
+// Every league game is played at the same rink; widgets show it as "ZS <place>".
+export const LEAGUE_VENUE = { venue: "Zimní stadion Rakovník", place: "Rakovník" };
+
 // Friendlies outside the league (not on GameStats), shown in the schedule in date order without a
 // round. `date` alone means the kick-off time is not known yet; add " HH:MM" once it is, and the
 // result as `score: [home, away]` after the game. `ice` is the booked ice time, shown instead of
