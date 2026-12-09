@@ -330,6 +330,15 @@
         "url": null
       },
       {
+        "kickoff": "2026-12-21 21:45",
+        "home": "HC Lány",
+        "away": "Mladotice",
+        "score": null,
+        "live": false,
+        "note": "",
+        "url": null
+      },
+      {
         "kickoff": "2027-01-07 20:30",
         "home": "Delfins Zátiší",
         "away": "HC Lány",
@@ -360,15 +369,6 @@
         "kickoff": "2027-01-28 20:30",
         "home": "Kralovice 1944",
         "away": "HC Lány",
-        "score": null,
-        "live": false,
-        "note": "",
-        "url": null
-      },
-      {
-        "kickoff": "2027-02-11 22:05",
-        "home": "HC Lány",
-        "away": "Mladotice",
         "score": null,
         "live": false,
         "note": "",
@@ -2532,7 +2532,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-09T12:15:50.142Z"
+      "checkedAt": "2026-12-09T12:33:26.341Z"
     },
     "2026-12-04-rynholec": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f",
@@ -2998,7 +2998,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-09T12:15:50.142Z"
+      "checkedAt": "2026-12-09T12:33:26.341Z"
     }
   }
 }
