@@ -47,7 +47,7 @@
         "name": "Švácha Jiří",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
-        "leagueRank": "19",
+        "leagueRank": "22",
         "gp": 3,
         "g": 4,
         "a": 1,
@@ -57,7 +57,7 @@
         "name": "Ungrman Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
-        "leagueRank": "20",
+        "leagueRank": "23",
         "gp": 4,
         "g": 4,
         "a": 1,
@@ -67,7 +67,7 @@
         "name": "Pokorný Radek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
-        "leagueRank": "30",
+        "leagueRank": "32",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -77,7 +77,7 @@
         "name": "Štechmiler Jaroslav",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
-        "leagueRank": "37",
+        "leagueRank": "38",
         "gp": 4,
         "g": 3,
         "a": 0,
@@ -87,7 +87,7 @@
         "name": "Hoffmann Marek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
-        "leagueRank": "44",
+        "leagueRank": "45",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -97,7 +97,7 @@
         "name": "Náprstek Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3cbd21c9a6750517",
-        "leagueRank": "61",
+        "leagueRank": "67",
         "gp": 3,
         "g": 1,
         "a": 1,
@@ -107,7 +107,7 @@
         "name": "Lomberský Aleš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
-        "leagueRank": "73",
+        "leagueRank": "77",
         "gp": 5,
         "g": 0,
         "a": 2,
@@ -117,7 +117,7 @@
         "name": "Brejník Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
-        "leagueRank": "86",
+        "leagueRank": "89",
         "gp": 3,
         "g": 1,
         "a": 0,
@@ -127,7 +127,7 @@
         "name": "Taraba Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "103",
+        "leagueRank": "107",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -219,6 +219,19 @@
       {
         "logoUrl": null,
         "rank": "7",
+        "name": "Lokomotiva",
+        "gp": 5,
+        "w": 1,
+        "otw": 0,
+        "d": 1,
+        "otl": 0,
+        "l": 3,
+        "score": "18:31",
+        "pts": 3
+      },
+      {
+        "logoUrl": null,
+        "rank": "8",
         "name": "Rynholec",
         "gp": 4,
         "w": 1,
@@ -231,29 +244,16 @@
       },
       {
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/37a4e02825ba79fdca1c8954.png",
-        "rank": "8",
+        "rank": "9",
         "name": "Mladotice",
-        "gp": 5,
+        "gp": 6,
         "w": 1,
         "otw": 0,
         "d": 0,
         "otl": 0,
-        "l": 4,
-        "score": "13:39",
+        "l": 5,
+        "score": "16:46",
         "pts": 2
-      },
-      {
-        "logoUrl": null,
-        "rank": "9",
-        "name": "Lokomotiva",
-        "gp": 4,
-        "w": 0,
-        "otw": 0,
-        "d": 1,
-        "otl": 0,
-        "l": 3,
-        "score": "11:28",
-        "pts": 1
       }
     ]
   },
@@ -2998,7 +2998,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-10T20:15:49.775Z"
+      "checkedAt": "2026-12-10T21:15:50.607Z"
     }
   }
 }
