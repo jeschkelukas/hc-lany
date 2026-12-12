@@ -64,7 +64,7 @@ const nextMatchCard = (next, logos, now, leagueMatches) => {
   };
   return `<section class="card next">
   <div class="label"><span>Další zápas${next.round ? ` · ${next.round}. kolo` : ""}${next.exhibition ? ` · ${escapeHtml(next.label)}` : ""}</span><span class="soon">${countdown(next.kickoff, now)}</span></div>
-  <div class="match">${side(next.home)}<div class="when">${when.tbd && next.ice ? `<b class="tbd" title="Led je zamluvený">led ${escapeHtml(next.ice)}</b>` : `<b${when.tbd ? ' class="tbd" title="Čas výkopu upřesníme"' : ""}>${escapeHtml(when.tbd ? "čas upřesníme" : when.time)}</b>`}<span>${escapeHtml(when.day)}</span></div>${side(next.away)}</div>${next.exhibition ? `<div class="venue">Mimosoutěžní utkání · ${escapeHtml(next.venue)}</div>` : ""}
+  <div class="match">${side(next.home)}<div class="when">${when.tbd && next.ice ? `<b class="tbd" title="Led je zamluvený">led ${escapeHtml(next.ice)}</b>` : `<b${when.tbd ? ' class="tbd" title="Čas výkopu upřesníme"' : ""}>${escapeHtml(when.tbd ? "čas upřesníme" : when.time)}</b>`}<span>${escapeHtml(when.day)}</span></div>${side(next.away)}</div>${next.exhibition ? `<div class="venue">Mimosoutěžní utkání · ${escapeHtml(next.venue)}${next.bus ? ` · autobus z Lán ve ${escapeHtml(next.bus)}` : ""}</div>` : ""}
 </section>`;
 };
 

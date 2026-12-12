@@ -38,7 +38,7 @@ export const LEAGUE_VENUE = { venue: "Zimní stadion Rakovník", place: "Rakovn�
 const EXHIBITIONS = [
   { label: "Winter Classic", venue: "zimní stadion Dobříš", place: "Dobříš",
     map: "https://maps.app.goo.gl/dA5oLW4G2pE94ee38",
-    home: TEAM, away: "Nové Strašecí", date: "2027-01-09", ice: "14:00–16:00",
+    home: TEAM, away: "Nové Strašecí", date: "2027-01-09", ice: "14:00–16:00", bus: "12:00",
     article: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2027.html" },
 ];
 
@@ -252,7 +252,8 @@ export const renderSchedule = ({ league, matches, reports, logos, detailUrlOf = 
       const links = r.article
         ? `${place} · <a href="${escapeHtml(r.article)}" target="_top" title="Článek o akci na webu klubu">článek</a>`
         : place;
-      const info = `<small>${escapeHtml(time)}</small><small>${links}</small>`;
+      const bus = r.bus && !r.score ? `<small title="Odjezd autobusu z Lán">autobus ${escapeHtml(r.bus)}</small>` : "";
+      const info = `<small>${escapeHtml(time)}</small>${bus}<small>${links}</small>`;
       return `<tr class="${cls}"><td class="exwhen wide-only" colspan="3"><b>${dayHtml(r.kickoff)}</b>${info}</td>`
         + `<td class="exwhen narrow-only" colspan="2"><b>${shortDate(r.kickoff)}</b>${info}</td>`
         + `<td class="team">${side(r.home)}</td><td class="res">${r.score ? resultCell(r, false, null) : label}</td><td class="team">${side(r.away)}</td></tr>`;
