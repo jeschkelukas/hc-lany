@@ -40,7 +40,7 @@ The exact HTML pasted into each page of the club website is kept in `embeds/` as
 
 | File | Club website page |
 | --- | --- |
-| `uvod.html` | Homepage intro box (welcome text + overview iframe) |
+| `uvod.html` | Homepage intro box (new-website banner, welcome text, overview iframe) |
 | `bodovani.html` | Kanadské bodování 2026/2027 |
 | `tabulka.html` | Tabulka soutěže 2026/2027 |
 | `rozpis.html` | Rozpis utkání 2026/2027 |
