@@ -7,21 +7,21 @@
         "name": "Jeschke Lukáš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
-        "leagueRank": "4",
-        "gp": 4,
-        "g": 2,
+        "leagueRank": "2",
+        "gp": 5,
+        "g": 4,
         "a": 12,
-        "pts": 14
+        "pts": 16
       },
       {
         "name": "Hauf Ivan",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
-        "leagueRank": "7",
-        "gp": 4,
+        "leagueRank": "6",
+        "gp": 5,
         "g": 5,
-        "a": 7,
-        "pts": 12
+        "a": 8,
+        "pts": 13
       },
       {
         "name": "Köhler Michael",
@@ -34,11 +34,21 @@
         "pts": 8
       },
       {
+        "name": "Ungrman Petr",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
+        "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
+        "leagueRank": "19",
+        "gp": 5,
+        "g": 5,
+        "a": 1,
+        "pts": 6
+      },
+      {
         "name": "Hořejší Milan",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e308224bf7a2f7da3",
-        "leagueRank": "16",
-        "gp": 4,
+        "leagueRank": "21",
+        "gp": 5,
         "g": 4,
         "a": 2,
         "pts": 6
@@ -47,17 +57,7 @@
         "name": "Švácha Jiří",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
-        "leagueRank": "29",
-        "gp": 3,
-        "g": 4,
-        "a": 1,
-        "pts": 5
-      },
-      {
-        "name": "Ungrman Petr",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
-        "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
-        "leagueRank": "31",
+        "leagueRank": "32",
         "gp": 4,
         "g": 4,
         "a": 1,
@@ -67,7 +67,7 @@
         "name": "Pokorný Radek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
-        "leagueRank": "43",
+        "leagueRank": "45",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -77,8 +77,8 @@
         "name": "Štechmiler Jaroslav",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
-        "leagueRank": "47",
-        "gp": 4,
+        "leagueRank": "49",
+        "gp": 5,
         "g": 3,
         "a": 0,
         "pts": 3
@@ -87,7 +87,7 @@
         "name": "Hoffmann Marek",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
-        "leagueRank": "54",
+        "leagueRank": "55",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -97,18 +97,28 @@
         "name": "Náprstek Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3cbd21c9a6750517",
-        "leagueRank": "75",
+        "leagueRank": "77",
         "gp": 3,
         "g": 1,
         "a": 1,
         "pts": 2
       },
       {
+        "name": "Kestner Jan",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/11fca4158fae7fd3009aeb4b.jpg",
+        "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e380430706c511dd4",
+        "leagueRank": "91",
+        "gp": 5,
+        "g": 0,
+        "a": 2,
+        "pts": 2
+      },
+      {
         "name": "Lomberský Aleš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
-        "leagueRank": "90",
-        "gp": 5,
+        "leagueRank": "93",
+        "gp": 6,
         "g": 0,
         "a": 2,
         "pts": 2
@@ -117,8 +127,8 @@
         "name": "Brejník Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
-        "leagueRank": "99",
-        "gp": 3,
+        "leagueRank": "103",
+        "gp": 4,
         "g": 1,
         "a": 0,
         "pts": 1
@@ -127,7 +137,7 @@
         "name": "Taraba Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "116",
+        "leagueRank": "119",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -142,14 +152,14 @@
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/97713e9bc08ec8e44adf4c59.jpg",
         "rank": "1",
         "name": "Nové Strašecí",
-        "gp": 6,
-        "w": 4,
+        "gp": 7,
+        "w": 5,
         "otw": 0,
         "d": 1,
         "otl": 0,
         "l": 1,
-        "score": "32:31",
-        "pts": 9
+        "score": "39:34",
+        "pts": 11
       },
       {
         "logoUrl": null,
@@ -207,13 +217,13 @@
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
         "rank": "6",
         "name": "HC Lány",
-        "gp": 5,
+        "gp": 6,
         "w": 3,
         "otw": 0,
         "d": 0,
         "otl": 0,
-        "l": 2,
-        "score": "34:19",
+        "l": 3,
+        "score": "37:26",
         "pts": 6
       },
       {
@@ -325,11 +335,11 @@
         "home": "HC Lány",
         "away": "Nové Strašecí",
         "score": [
-          2,
-          6
+          3,
+          7
         ],
-        "live": true,
-        "note": "3. třetina",
+        "live": false,
+        "note": "",
         "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec8c75bb728e"
       },
       {
@@ -543,7 +553,7 @@
       "id": "1a18e27fa238ac460294d",
       "number": 5,
       "position": "Obránce",
-      "gp": 2,
+      "gp": 3,
       "g": 0,
       "a": 0,
       "pts": 0,
@@ -554,7 +564,7 @@
       "id": "1a18e28c22278ef5bbc58",
       "number": 20,
       "position": "Útočník",
-      "gp": 3,
+      "gp": 4,
       "g": 1,
       "a": 0,
       "pts": 1,
@@ -565,7 +575,7 @@
       "id": "1a18e23bc27c545dc010a",
       "number": 2,
       "position": "Brankář",
-      "gp": 5,
+      "gp": 6,
       "g": 0,
       "a": 0,
       "pts": 0,
@@ -584,7 +594,7 @@
       "id": "1a18e296839c16e07188b",
       "number": 17,
       "position": "Útočník",
-      "gp": 4,
+      "gp": 5,
       "g": 0,
       "a": 0,
       "pts": 0,
@@ -595,10 +605,10 @@
       "id": "1a18e2da1cda414b97eac",
       "number": 4,
       "position": "Obránce",
-      "gp": 4,
+      "gp": 5,
       "g": 5,
-      "a": 7,
-      "pts": 12,
+      "a": 8,
+      "pts": 13,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg"
     },
@@ -617,7 +627,7 @@
       "id": "1a18e308224bf7a2f7da3",
       "number": 9,
       "position": "Útočník",
-      "gp": 4,
+      "gp": 5,
       "g": 4,
       "a": 2,
       "pts": 6,
@@ -628,7 +638,7 @@
       "id": "1a18e3188f21645d1c48f",
       "number": 27,
       "position": "Útočník",
-      "gp": 0,
+      "gp": 1,
       "g": 0,
       "a": 0,
       "pts": 0,
@@ -639,10 +649,10 @@
       "id": "1a18e329c0a2202977231",
       "number": 18,
       "position": "Útočník",
-      "gp": 4,
-      "g": 2,
+      "gp": 5,
+      "g": 4,
       "a": 12,
-      "pts": 14,
+      "pts": 16,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg"
     },
@@ -661,7 +671,7 @@
       "id": "1a18e370cf4335cbc3da5",
       "number": 12,
       "position": "Útočník",
-      "gp": 0,
+      "gp": 1,
       "g": 0,
       "a": 0,
       "pts": 0,
@@ -672,10 +682,10 @@
       "id": "1a18e380430706c511dd4",
       "number": 23,
       "position": "Obránce",
-      "gp": 4,
+      "gp": 5,
       "g": 0,
-      "a": 0,
-      "pts": 0,
+      "a": 2,
+      "pts": 2,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/11fca4158fae7fd3009aeb4b.jpg"
     },
@@ -706,7 +716,7 @@
       "id": "1a18af6b0fa380219ae8e",
       "number": 8,
       "position": "Obránce",
-      "gp": 5,
+      "gp": 6,
       "g": 0,
       "a": 2,
       "pts": 2,
@@ -816,7 +826,7 @@
       "id": "1a18e44a97742ece74c5a",
       "number": 24,
       "position": "Útočník",
-      "gp": 4,
+      "gp": 5,
       "g": 3,
       "a": 0,
       "pts": 3,
@@ -827,7 +837,7 @@
       "id": "1a18e4530856333f3b87b",
       "number": 16,
       "position": "Útočník",
-      "gp": 3,
+      "gp": 4,
       "g": 4,
       "a": 1,
       "pts": 5,
@@ -849,10 +859,10 @@
       "id": "1a18e463366064b8b9938",
       "number": 6,
       "position": "Útočník",
-      "gp": 4,
-      "g": 4,
+      "gp": 5,
+      "g": 5,
       "a": 1,
-      "pts": 5,
+      "pts": 6,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg"
     }
@@ -1027,6 +1037,32 @@
         "name": "Brejník Petr",
         "g": 1,
         "a": 0,
+        "pts": 1
+      }
+    ],
+    "2026-12-18 20:15": [
+      {
+        "name": "Jeschke Lukáš",
+        "g": 2,
+        "a": 0,
+        "pts": 2
+      },
+      {
+        "name": "Kestner Jan",
+        "g": 0,
+        "a": 2,
+        "pts": 2
+      },
+      {
+        "name": "Ungrman Petr",
+        "g": 1,
+        "a": 0,
+        "pts": 1
+      },
+      {
+        "name": "Hauf Ivan",
+        "g": 0,
+        "a": 1,
         "pts": 1
       }
     ]
@@ -3002,7 +3038,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-18T20:15:59.122Z"
+      "checkedAt": "2026-12-18T20:31:14.628Z"
     },
     "2026-12-18-nove-straseci": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec8c75bb728e",
@@ -3016,8 +3052,8 @@
           3
         ],
         [
-          1,
-          0
+          2,
+          1
         ]
       ],
       "events": [
@@ -3140,6 +3176,36 @@
           "assists": [
             "Kestner Jan"
           ]
+        },
+        {
+          "time": "35:24",
+          "team": "STR",
+          "side": "away",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            2,
+            7
+          ],
+          "scorer": "Zeman Jan",
+          "assists": [
+            "Falař Jan"
+          ]
+        },
+        {
+          "time": "35:40",
+          "team": "LAN",
+          "side": "home",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            3,
+            7
+          ],
+          "scorer": "Ungrman Petr",
+          "assists": [
+            "Hauf Ivan"
+          ]
         }
       ],
       "lineups": [
@@ -3161,7 +3227,7 @@
               "id": "1a18e2da1cda414b97eac",
               "position": "Obránce",
               "g": 0,
-              "a": 0,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3196,7 +3262,7 @@
               "name": "Ungrman Petr",
               "id": "1a18e463366064b8b9938",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3318,7 +3384,7 @@
               "name": "Zeman Jan",
               "id": "1a19396416d0590d83eb3",
               "position": "Obránce",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3355,7 +3421,7 @@
               "id": "1a1f00bff2eed76953810",
               "position": "Útočník",
               "g": 1,
-              "a": 2,
+              "a": 3,
               "pim": 0
             },
             {
@@ -3379,7 +3445,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-18T20:15:59.122Z"
+      "checkedAt": "2026-12-18T20:31:14.628Z"
     }
   }
 }
