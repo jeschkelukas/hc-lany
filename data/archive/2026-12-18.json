@@ -325,11 +325,11 @@
         "home": "HC Lány",
         "away": "Nové Strašecí",
         "score": [
-          0,
-          0
+          2,
+          6
         ],
         "live": true,
-        "note": "1. třetina",
+        "note": "3. třetina",
         "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec8c75bb728e"
       },
       {
@@ -3002,25 +3002,146 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-18T19:31:16.831Z"
+      "checkedAt": "2026-12-18T20:15:59.122Z"
     },
     "2026-12-18-nove-straseci": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec8c75bb728e",
       "periods": [
         [
-          0,
-          0
+          1,
+          3
         ],
         [
           0,
-          0
+          3
         ],
         [
-          0,
+          1,
           0
         ]
       ],
-      "events": [],
+      "events": [
+        {
+          "time": "02:34",
+          "team": "STR",
+          "side": "away",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            0,
+            1
+          ],
+          "scorer": "Falař Jan",
+          "assists": [
+            "Kuna František"
+          ]
+        },
+        {
+          "time": "05:33",
+          "team": "STR",
+          "side": "away",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            0,
+            2
+          ],
+          "scorer": "Pospíšil Dušan",
+          "assists": [
+            "Kapek Jiří"
+          ]
+        },
+        {
+          "time": "07:21",
+          "team": "STR",
+          "side": "away",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            0,
+            3
+          ],
+          "scorer": "Kuna František",
+          "assists": [
+            "Průša Karel"
+          ]
+        },
+        {
+          "time": "09:49",
+          "team": "LAN",
+          "side": "home",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            1,
+            3
+          ],
+          "scorer": "Jeschke Lukáš",
+          "assists": [
+            "Kestner Jan"
+          ]
+        },
+        {
+          "time": "21:52",
+          "team": "STR",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            1,
+            4
+          ],
+          "scorer": "Wittmayer Martin",
+          "assists": [
+            "Falař Jan"
+          ]
+        },
+        {
+          "time": "22:05",
+          "team": "STR",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            1,
+            5
+          ],
+          "scorer": "Brada František",
+          "assists": [
+            "Pospíšil Dušan"
+          ]
+        },
+        {
+          "time": "22:40",
+          "team": "STR",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            1,
+            6
+          ],
+          "scorer": "Průša Karel",
+          "assists": [
+            "Falař Jan"
+          ]
+        },
+        {
+          "time": "33:18",
+          "team": "LAN",
+          "side": "home",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            2,
+            6
+          ],
+          "scorer": "Jeschke Lukáš",
+          "assists": [
+            "Kestner Jan"
+          ]
+        }
+      ],
       "lineups": [
         {
           "team": "HC Lány",
@@ -3067,7 +3188,7 @@
               "id": "1a18e380430706c511dd4",
               "position": "Obránce",
               "g": 0,
-              "a": 0,
+              "a": 2,
               "pim": 0
             },
             {
@@ -3120,7 +3241,7 @@
               "name": "Jeschke Lukáš",
               "id": "1a18e329c0a2202977231",
               "position": "Útočník",
-              "g": 0,
+              "g": 2,
               "a": 0,
               "pim": 0
             },
@@ -3179,7 +3300,7 @@
               "name": "Brada František",
               "id": "1a1fa4215cebe41e7d9d5",
               "position": "Obránce",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3188,8 +3309,8 @@
               "name": "Kuna František",
               "id": "1a19392e74788cd54c0fa",
               "position": "Obránce",
-              "g": 0,
-              "a": 0,
+              "g": 1,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3215,7 +3336,7 @@
               "name": "Wittmayer Martin",
               "id": "1a19395d045b499e3b22d",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3224,8 +3345,8 @@
               "name": "Průša Karel",
               "id": "1a19392751779000c240a",
               "position": "Útočník",
-              "g": 0,
-              "a": 0,
+              "g": 1,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3233,8 +3354,8 @@
               "name": "Falař Jan",
               "id": "1a1f00bff2eed76953810",
               "position": "Útočník",
-              "g": 0,
-              "a": 0,
+              "g": 1,
+              "a": 2,
               "pim": 0
             },
             {
@@ -3243,7 +3364,7 @@
               "id": "1a19396b6ecfce7984577",
               "position": "Útočník",
               "g": 0,
-              "a": 0,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3251,14 +3372,14 @@
               "name": "Pospíšil Dušan",
               "id": "1a1938ebd28f3664bf894",
               "position": "Útočník",
-              "g": 0,
-              "a": 0,
+              "g": 1,
+              "a": 1,
               "pim": 0
             }
           ]
         }
       ],
-      "checkedAt": "2026-12-18T19:31:16.831Z"
+      "checkedAt": "2026-12-18T20:15:59.122Z"
     }
   }
 }
