@@ -7,11 +7,11 @@
         "name": "Jeschke Lukáš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
-        "leagueRank": "2",
+        "leagueRank": "4",
         "gp": 5,
-        "g": 4,
+        "g": 3,
         "a": 12,
-        "pts": 16
+        "pts": 15
       },
       {
         "name": "Hauf Ivan",
@@ -37,11 +37,11 @@
         "name": "Ungrman Petr",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
-        "leagueRank": "20",
+        "leagueRank": "17",
         "gp": 5,
-        "g": 5,
+        "g": 6,
         "a": 1,
-        "pts": 6
+        "pts": 7
       },
       {
         "name": "Hořejší Milan",
@@ -137,7 +137,7 @@
         "name": "Taraba Martin",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "121",
+        "leagueRank": "120",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -650,9 +650,9 @@
       "number": 18,
       "position": "Útočník",
       "gp": 5,
-      "g": 4,
+      "g": 3,
       "a": 12,
-      "pts": 16,
+      "pts": 15,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg"
     },
@@ -860,9 +860,9 @@
       "number": 6,
       "position": "Útočník",
       "gp": 5,
-      "g": 5,
+      "g": 6,
       "a": 1,
-      "pts": 6,
+      "pts": 7,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg"
     }
@@ -1042,7 +1042,7 @@
     ],
     "2026-12-18 20:15": [
       {
-        "name": "Jeschke Lukáš",
+        "name": "Ungrman Petr",
         "g": 2,
         "a": 0,
         "pts": 2
@@ -1054,7 +1054,7 @@
         "pts": 2
       },
       {
-        "name": "Ungrman Petr",
+        "name": "Jeschke Lukáš",
         "g": 1,
         "a": 0,
         "pts": 1
@@ -3112,7 +3112,7 @@
             1,
             3
           ],
-          "scorer": "Jeschke Lukáš",
+          "scorer": "Ungrman Petr",
           "assists": [
             "Kestner Jan"
           ]
@@ -3262,7 +3262,7 @@
               "name": "Ungrman Petr",
               "id": "1a18e463366064b8b9938",
               "position": "Útočník",
-              "g": 1,
+              "g": 2,
               "a": 0,
               "pim": 0
             },
@@ -3307,7 +3307,7 @@
               "name": "Jeschke Lukáš",
               "id": "1a18e329c0a2202977231",
               "position": "Útočník",
-              "g": 2,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3445,7 +3445,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-19T10:45:54.908Z"
+      "checkedAt": "2026-12-19T11:45:50.670Z"
     }
   }
 }
