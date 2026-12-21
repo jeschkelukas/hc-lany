@@ -346,10 +346,13 @@
         "kickoff": "2026-12-21 21:45",
         "home": "HC Lány",
         "away": "Mladotice",
-        "score": null,
-        "live": false,
-        "note": "",
-        "url": null
+        "score": [
+          0,
+          0
+        ],
+        "live": true,
+        "note": "1. třetina",
+        "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626"
       },
       {
         "kickoff": "2027-01-14 22:05",
@@ -587,7 +590,8 @@
         "2026-11-20 21:50",
         "2026-11-26 22:05",
         "2026-12-04 21:50",
-        "2026-12-18 20:15"
+        "2026-12-18 20:15",
+        "2026-12-21 21:45"
       ]
     },
     "Černý Josef": {
@@ -3445,7 +3449,281 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T19:56:43.036Z"
+      "checkedAt": "2026-12-21T20:46:24.559Z"
+    },
+    "2026-12-21-mladotice": {
+      "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
+      "periods": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "events": [],
+      "lineups": [
+        {
+          "team": "HC Lány",
+          "players": [
+            {
+              "number": "1",
+              "name": "Cepák Tomáš",
+              "id": "1a18e23bc27c545dc010a",
+              "position": "Brankář",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "4",
+              "name": "Hauf Ivan",
+              "id": "1a18e2da1cda414b97eac",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "8",
+              "name": "Lomberský Aleš",
+              "id": "1a18af6b0fa380219ae8e",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "88",
+              "name": "Braun Jan",
+              "id": "1a18e27fa238ac460294d",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "3",
+              "name": "Taraba Martin",
+              "id": "1a18e45b6d5a63e6f0d1b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "10",
+              "name": "Brejník Petr",
+              "id": "1a18e28c22278ef5bbc58",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "14",
+              "name": "Štechmiler Jaroslav",
+              "id": "1a18e44a97742ece74c5a",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "15",
+              "name": "Hoffmann Marek",
+              "id": "1a18e2fbe066719930788",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "16",
+              "name": "Švácha Jiří",
+              "id": "1a18e4530856333f3b87b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "17",
+              "name": "Černý Josef",
+              "id": "1a18e296839c16e07188b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "55",
+              "name": "Köhler Michael",
+              "id": "1a18e38acc0caa306e056",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "66",
+              "name": "Ungrman Petr",
+              "id": "1a18e463366064b8b9938",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "99",
+              "name": "Jeschke Lukáš",
+              "id": "1a18e329c0a2202977231",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            }
+          ]
+        },
+        {
+          "team": "Mladotice",
+          "players": [
+            {
+              "number": "1",
+              "name": "Šmídl Jan",
+              "id": "1a1a61c3d43064f476e61",
+              "position": "Brankář",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "3",
+              "name": "Krejčí Pavel",
+              "id": "1a1a61f7a23c7d0d9e4f3",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "23",
+              "name": "Krejčí Zdeněk",
+              "id": "1a1a6200bd7018519e6c3",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "85",
+              "name": "Kučera Radek",
+              "id": "1a1a624e6e3fa98479d47",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "96",
+              "name": "Sebránek Václav",
+              "id": "1a1a61e98fb108387c377",
+              "position": "Obránce",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "7",
+              "name": "Krejčí Jan",
+              "id": "1a1a620a897d726c24b65",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "17",
+              "name": "Koudele Pavel",
+              "id": "1a1a62566331ae197cd0c",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "18",
+              "name": "Soukup Marek",
+              "id": "1a1a627d7ff5e3af64fd9",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "21",
+              "name": "Berka Přemysl",
+              "id": "1a1a62201abc6309cc26d",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "22",
+              "name": "Buchtelík Ondřej",
+              "id": "1a1a61e2fb38f4bd65aaf",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "24",
+              "name": "Berka Zdeněk",
+              "id": "1a1a62154f7f0d0b47dbb",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "25",
+              "name": "Šiml Lukáš",
+              "id": "1a1b1dab1740ece3fb164",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "64",
+              "name": "Berka Ondřej",
+              "id": "1a1a622adc7d1353b158b",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            },
+            {
+              "number": "99",
+              "name": "Sebránek Matěj",
+              "id": "1a1a6233af47f3047a6af",
+              "position": "Útočník",
+              "g": 0,
+              "a": 0,
+              "pim": 0
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-21T20:46:24.559Z"
     }
   }
 }
