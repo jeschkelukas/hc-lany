@@ -347,11 +347,11 @@
         "home": "HC Lány",
         "away": "Mladotice",
         "score": [
-          0,
-          0
+          4,
+          1
         ],
         "live": true,
-        "note": "1. třetina",
+        "note": "2. třetina",
         "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626"
       },
       {
@@ -3449,17 +3449,17 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T20:46:24.559Z"
+      "checkedAt": "2026-12-21T21:15:58.516Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
       "periods": [
         [
-          0,
-          0
+          3,
+          1
         ],
         [
-          0,
+          1,
           0
         ],
         [
@@ -3467,7 +3467,81 @@
           0
         ]
       ],
-      "events": [],
+      "events": [
+        {
+          "time": "02:58",
+          "team": "LAN",
+          "side": "home",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            1,
+            0
+          ],
+          "scorer": "Štechmiler Jaroslav",
+          "assists": [
+            "Hauf Ivan"
+          ]
+        },
+        {
+          "time": "08:52",
+          "team": "LAN",
+          "side": "home",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            2,
+            0
+          ],
+          "scorer": "Hoffmann Marek",
+          "assists": [
+            "Štechmiler Jaroslav"
+          ]
+        },
+        {
+          "time": "11:29",
+          "team": "LAN",
+          "side": "home",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            3,
+            0
+          ],
+          "scorer": "Brejník Petr",
+          "assists": [
+            "Hauf Ivan"
+          ]
+        },
+        {
+          "time": "14:34",
+          "team": "MLA",
+          "side": "away",
+          "period": 0,
+          "type": "goal",
+          "score": [
+            3,
+            1
+          ],
+          "scorer": "Kučera Radek",
+          "assists": []
+        },
+        {
+          "time": "17:55",
+          "team": "LAN",
+          "side": "home",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            4,
+            1
+          ],
+          "scorer": "Švácha Jiří",
+          "assists": [
+            "Štechmiler Jaroslav"
+          ]
+        }
+      ],
       "lineups": [
         {
           "team": "HC Lány",
@@ -3487,7 +3561,7 @@
               "id": "1a18e2da1cda414b97eac",
               "position": "Obránce",
               "g": 0,
-              "a": 0,
+              "a": 2,
               "pim": 0
             },
             {
@@ -3522,7 +3596,7 @@
               "name": "Brejník Petr",
               "id": "1a18e28c22278ef5bbc58",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3531,8 +3605,8 @@
               "name": "Štechmiler Jaroslav",
               "id": "1a18e44a97742ece74c5a",
               "position": "Útočník",
-              "g": 0,
-              "a": 0,
+              "g": 1,
+              "a": 2,
               "pim": 0
             },
             {
@@ -3540,7 +3614,7 @@
               "name": "Hoffmann Marek",
               "id": "1a18e2fbe066719930788",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3549,7 +3623,7 @@
               "name": "Švácha Jiří",
               "id": "1a18e4530856333f3b87b",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3626,7 +3700,7 @@
               "name": "Kučera Radek",
               "id": "1a1a624e6e3fa98479d47",
               "position": "Obránce",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3723,7 +3797,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T20:46:24.559Z"
+      "checkedAt": "2026-12-21T21:15:58.516Z"
     }
   }
 }
