@@ -347,11 +347,11 @@
         "home": "HC Lány",
         "away": "Mladotice",
         "score": [
-          4,
-          1
+          9,
+          2
         ],
         "live": true,
-        "note": "2. třetina",
+        "note": "3. třetina",
         "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626"
       },
       {
@@ -3449,7 +3449,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T21:15:58.516Z"
+      "checkedAt": "2026-12-21T21:45:56.582Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -3459,11 +3459,11 @@
           1
         ],
         [
-          1,
-          0
+          3,
+          1
         ],
         [
-          0,
+          3,
           0
         ]
       ],
@@ -3540,6 +3540,96 @@
           "assists": [
             "Štechmiler Jaroslav"
           ]
+        },
+        {
+          "time": "22:47",
+          "team": "MLA",
+          "side": "away",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            4,
+            2
+          ],
+          "scorer": "Soukup Marek",
+          "assists": [
+            "Krejčí Jan"
+          ]
+        },
+        {
+          "time": "25:28",
+          "team": "LAN",
+          "side": "home",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            5,
+            2
+          ],
+          "scorer": "Köhler Michael",
+          "assists": [
+            "Hauf Ivan"
+          ]
+        },
+        {
+          "time": "28:49",
+          "team": "LAN",
+          "side": "home",
+          "period": 1,
+          "type": "goal",
+          "score": [
+            6,
+            2
+          ],
+          "scorer": "Hoffmann Marek",
+          "assists": [
+            "Štechmiler Jaroslav"
+          ]
+        },
+        {
+          "time": "32:30",
+          "team": "LAN",
+          "side": "home",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            7,
+            2
+          ],
+          "scorer": "Taraba Martin",
+          "assists": [
+            "Köhler Michael"
+          ]
+        },
+        {
+          "time": "32:54",
+          "team": "LAN",
+          "side": "home",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            8,
+            2
+          ],
+          "scorer": "Hoffmann Marek",
+          "assists": [
+            "Švácha Jiří"
+          ]
+        },
+        {
+          "time": "35:24",
+          "team": "LAN",
+          "side": "home",
+          "period": 2,
+          "type": "goal",
+          "score": [
+            9,
+            2
+          ],
+          "scorer": "Köhler Michael",
+          "assists": [
+            "Hauf Ivan"
+          ]
         }
       ],
       "lineups": [
@@ -3561,7 +3651,7 @@
               "id": "1a18e2da1cda414b97eac",
               "position": "Obránce",
               "g": 0,
-              "a": 2,
+              "a": 4,
               "pim": 0
             },
             {
@@ -3587,7 +3677,7 @@
               "name": "Taraba Martin",
               "id": "1a18e45b6d5a63e6f0d1b",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3606,7 +3696,7 @@
               "id": "1a18e44a97742ece74c5a",
               "position": "Útočník",
               "g": 1,
-              "a": 2,
+              "a": 3,
               "pim": 0
             },
             {
@@ -3614,7 +3704,7 @@
               "name": "Hoffmann Marek",
               "id": "1a18e2fbe066719930788",
               "position": "Útočník",
-              "g": 1,
+              "g": 3,
               "a": 0,
               "pim": 0
             },
@@ -3624,7 +3714,7 @@
               "id": "1a18e4530856333f3b87b",
               "position": "Útočník",
               "g": 1,
-              "a": 0,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3641,8 +3731,8 @@
               "name": "Köhler Michael",
               "id": "1a18e38acc0caa306e056",
               "position": "Útočník",
-              "g": 0,
-              "a": 0,
+              "g": 2,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3719,7 +3809,7 @@
               "id": "1a1a620a897d726c24b65",
               "position": "Útočník",
               "g": 0,
-              "a": 0,
+              "a": 1,
               "pim": 0
             },
             {
@@ -3736,7 +3826,7 @@
               "name": "Soukup Marek",
               "id": "1a1a627d7ff5e3af64fd9",
               "position": "Útočník",
-              "g": 0,
+              "g": 1,
               "a": 0,
               "pim": 0
             },
@@ -3797,7 +3887,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T21:15:58.516Z"
+      "checkedAt": "2026-12-21T21:45:56.582Z"
     }
   }
 }
