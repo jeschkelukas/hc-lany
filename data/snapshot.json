@@ -561,7 +561,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/858ee734461b8a767a04dff7.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/236829bc0c539883fcebda2e.jpg"
     },
     "Brejník Petr": {
       "id": "1a18e28c22278ef5bbc58",
@@ -572,7 +572,7 @@
       "a": 0,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/1b3797dc1c9f8776c318a703.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/95452c40cb5aea07d8cecf0a.jpg"
     },
     "Cepák Tomáš": {
       "id": "1a18e23bc27c545dc010a",
@@ -603,7 +603,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/adf1b980407ded8a58439923.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/a6aaf45caa57f7f7c39fb9ed.jpg"
     },
     "Hauf Ivan": {
       "id": "1a18e2da1cda414b97eac",
@@ -636,7 +636,7 @@
       "a": 2,
       "pts": 6,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/7d252f22dc5a2a7845da308a.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/a4fd4c592dee4734f69f36d7.jpg"
     },
     "Janský Martin": {
       "id": "1a18e3188f21645d1c48f",
@@ -647,7 +647,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/a01a6dd71b7a310035ab58fa.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/ae01a75d00a6188a6c5e1734.jpg"
     },
     "Jeschke Lukáš": {
       "id": "1a18e329c0a2202977231",
@@ -680,7 +680,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/2e7149e988099d5ba6d46483.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/9a15f5942597cc9d94d83446.jpg"
     },
     "Kestner Jan": {
       "id": "1a18e380430706c511dd4",
@@ -691,7 +691,7 @@
       "a": 2,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/6f08108adc48ff4e71bd4669.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/670882849007faf408d8bc44.jpg"
     },
     "Köhler Michael": {
       "id": "1a18e38acc0caa306e056",
@@ -725,7 +725,7 @@
       "a": 2,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/83b1957ad5a5172e57e881be.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/59cf0a3009992cf1dd672b8b.jpg"
     },
     "Lomberský Tomáš": {
       "id": "1a18e3aadddaabce56f7d",
@@ -835,7 +835,7 @@
       "a": 3,
       "pts": 7,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/a7c1737f0e55552ee3ee5fc1.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/0867d5f4f70c5596ae74cf56.jpg"
     },
     "Švácha Jiří": {
       "id": "1a18e4530856333f3b87b",
@@ -846,7 +846,7 @@
       "a": 2,
       "pts": 7,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/2cdf56be0349b5c7659a8ed7.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/f633a43afff862c9740df952.jpg"
     },
     "Taraba Martin": {
       "id": "1a18e45b6d5a63e6f0d1b",
@@ -868,7 +868,7 @@
       "a": 1,
       "pts": 7,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/de91c6d97eadb530b5d68bcf.jpg"
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/0a161de20c8744e49a029f9e.jpg"
     }
   },
   "matchScorers": {
@@ -3499,7 +3499,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-23T22:01:18.024Z"
+      "checkedAt": "2026-12-23T23:01:17.271Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -3995,7 +3995,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-23T22:01:18.024Z"
+      "checkedAt": "2026-12-23T23:01:17.271Z"
     }
   }
 }
