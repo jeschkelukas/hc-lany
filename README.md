@@ -2,8 +2,14 @@
 
 Every 15 minutes (started by cron-job.org, see [Schedule](#schedule)) a GitHub Action checks the BNB Cup data from GameStats
 (https://mini.gamestats.cz/i/bnb-cup), builds small HTML widgets for HC Lány and
-publishes them on GitHub Pages. The club website (https://hclany.estranky.cz/) embeds
+publishes them on GitHub Pages. The club's previous website (https://hclany.estranky.cz/) embeds
 them with an `<iframe>`, so the pages there never need manual updates.
+
+Since December 2026 the club's main website is https://hclany.cz, built from the separate
+repository [jeschkelukas/hc-lany-web](https://github.com/jeschkelukas/hc-lany-web) with its own
+data update (it shares no code or data with this repository). The estranky website stays online,
+with a banner on its homepage pointing to the new one (`embeds/uvod.html`), and these widgets keep
+it up to date.
 
 The repository also keeps the HTML pasted into the club website (`embeds/`), including the
 hand-written committee page with photos (see [Committee page](#committee-page)).
