@@ -36,9 +36,13 @@ export const LEAGUE_VENUE = { venue: "Zimní stadion Rakovník", place: "Rakovn�
 // result as `score: [home, away]` after the game. `ice` is the booked ice time, shown instead of
 // "čas upřesníme" while the exact start is not known; `article` adds a text link to the club's article.
 const EXHIBITIONS = [
+  { label: "Utkání starých gard", venue: "zimní stadion Rakovník", place: "Rakovník",
+    map: "https://maps.google.com/maps?q=Zimn%C3%AD%20stadion%20Rakovn%C3%ADk",
+    home: TEAM, away: "Rynholec", date: "2027-01-02 16:45", ice: "16:45–18:00",
+    article: "https://hclany.cz/aktuality/utkani-starych-gard-2027/" },
   { label: "Winter Classic", venue: "zimní stadion Dobříš", place: "Dobříš",
     map: "https://maps.app.goo.gl/dA5oLW4G2pE94ee38",
-    home: TEAM, away: "Nové Strašecí", date: "2027-01-09", ice: "14:00–16:00", bus: "12:00",
+    home: TEAM, away: "Nové Strašecí", date: "2027-01-09", ice: "14:00–16:30", bus: "12:00",
     article: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2027.html" },
 ];
 
