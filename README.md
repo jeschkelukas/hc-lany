@@ -161,7 +161,9 @@ rows, and every widget fits its recommended iframe height from 340 px wide up:
 
 - GameStats `/stats`, the overview page and `/schedule` – scoring, standings, start
   times and results. Logos and player photos are copied into the site and photos are
-  shrunk to thumbnails with ImageMagick (installed in the workflow).
+  shrunk to thumbnails with ImageMagick (installed in the workflow). A team without a logo on
+  GameStats can get a hand-picked one in `data/images/logos-manual/` (`MANUAL_LOGOS` in
+  `build.mjs`; Rynholec, cropped from a club poster).
 - Club website homepage and BNB Cup category – game recaps. A recap is paired with a
   game by the score in its title (`HC Lány - <opponent> x : y`, HC Lány goals first),
   the opponent name and a publish date within 30 days after the game.

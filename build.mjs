@@ -167,6 +167,15 @@ const rosterStats = Object.fromEntries(roster.map(({ name, id }) => {
 
 const saveAll = async (items, save) => new Map((await Promise.all(items.map(save))).flat());
 const logos = await saveAll(standings.teams.map((t) => ({ name: t.name, url: t.logoUrl })), saveImage("logos", "112x112>"));
+// Hand-picked logos for teams without one on GameStats (Rynholec: cropped from the poster of the
+// old-timers game HC Lány – Rynholec, 2 Jan 2027); a GameStats logo always wins.
+const MANUAL_LOGOS = { Rynholec: "rynholec.png" };
+for (const [name, file] of Object.entries(MANUAL_LOGOS)) {
+  if (logos.has(name)) continue;
+  mkdirSync("dist/logos", { recursive: true });
+  copyFileSync(`data/images/logos-manual/${file}`, `dist/logos/${file}`);
+  logos.set(name, file);
+}
 const photoUrls = new Map([
   ...roster.map((r) => [r.name, rosterStats[r.name]?.photoUrl ?? null]),
   ...scoring.players.map((p) => [p.name, p.photoUrl ?? rosterStats[p.name]?.photoUrl ?? null]),
